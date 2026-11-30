@@ -253,7 +253,7 @@ button.legend-item:hover,button.legend-item[aria-expanded="true"]{color:var(--fo
 .how{background:var(--forest-deep);color:#fff}
 .how .section-title{color:#fff}
 .how .section-lead{color:rgba(255,255,255,.72)}
-.steps{list-style:none;counter-reset:step;margin-top:3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem 2.5rem}
+.steps{list-style:none;counter-reset:step;margin-top:3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2.2rem 2.2rem}
 .step{counter-increment:step;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.18)}
 .step::before{
   content:counter(step,decimal-leading-zero);display:block;
