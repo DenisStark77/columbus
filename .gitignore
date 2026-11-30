@@ -8,3 +8,5 @@ _CONFIDENCIAL*
 .env.*
 .dev.vars
 .claude/settings.local.json
+*_antes_*
+prodaetsya_*.png
