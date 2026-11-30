@@ -26,7 +26,7 @@ comparable closed sales, area, plano number, relief, cover. Three tiers:
    and the methodology.
 3. Service request — lot report ($250 for one lot, each further lot in the same
    order $50, at most five per order: five for $450), orientation call ($50),
-   visit (half day / full day), guesthouse stay, listing a lot. A request
+   visit (half day / full day), guesthouse stay, a seller's contact in the card. A request
    creates a record and an email to Denis; he answers personally.
 
 **Two audiences, one door.** Newcomers and lot owners both enter through the
@@ -90,18 +90,25 @@ of any payment. What the sign says never enters the public file. Without any
 `for_sale` in the data the map looks as before. Local layout check:
 `http://localhost:8000/?sale=47,101` (ignored on the live site).
 
-**Disclosure ("How we earn").** Denis owns lots 47 and 123. He is paid for
-calls, visits and reports by buyers, and may be paid by sellers for listings or
-on closing. Every listing carries a role label: "our lot" / "we represent the
-seller" / "platform only". When showing a lot he earns from, the buyer is told.
+**Disclosure ("How we earn", decision of 2026-11-30).** Denis owns lots 47 and
+123, both green by the same rule as every lot. Buyers pay for calls, visits and
+reports. Sellers and agents pay one fixed, published fee for their contact in
+the lot card (`PRICES.contactMonth`, $20 a month as a guide until approved).
+Nothing from a sale: no commission, no part in negotiations or the deal, no
+role labels, no "verified listing" line.
 
-**Listing rule.** Asking price within the comparable-sales range → free
-listing; above → paid. "Verified against the registry on <date>" only after a
-fresh check.
+**Seller's contact rule.** The for-sale mark is free for every lot with a sign.
+A contact appears only with the written consent of its owner, entered by the
+Cowork session into `for_sale.contact` {role owner|agent, name, phone,
+listed_until}, never by hand in the repository; hidden once `listed_until` has
+passed. Available for a lot of any colour; the colour never depends on payment
+and changes on the map the same day it changes in the data. Without a paid
+contact the card says "The seller's contact is in the lot report."
 
 **No public contact back-channels.** Public ways in: the map, registration,
 the request form. No phone, no WhatsApp, no mailto on any page. Operator
-contacts live in replies, never on the site.
+contacts live in replies, never on the site. The single exception is a seller's
+paid contact above, which comes from the data, not from the markup.
 
 **Honest framing stays.** No developer, volunteer HOA, owner-built community.
 "No grid electricity" — update only after ICE actually reconnects (works under
@@ -137,7 +144,7 @@ index.html          first screen (intro), the rumours (#story), four numbers (#c
                     lot card (#map-section), how we check (#sources), the lot report (#report),
                     How it works (#how), For owners (#owners), come and see (#visit), FAQ (#faq)
 how-we-count.html   methodology and its limits
-how-we-earn.html    disclosure: our lots 47 and 123, what we are paid for, role labels
+how-we-earn.html    disclosure: our lots 47 and 123, what we are paid for, nothing from a sale
 market.html         statistics from data/stats_public.json (js/market.js)
 request.html        service request (Tally), prefilled from ?lot=N&service=…
 disagree.html       "disagree with the estimate" (Tally), prefilled from ?lot=N

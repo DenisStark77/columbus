@@ -142,6 +142,12 @@ button.legend-item:hover,button.legend-item[aria-expanded="true"]{color:var(--fo
 .lot-meaning p{margin-top:.45rem;line-height:1.55}
 .lot-sale{display:flex;gap:.55rem;align-items:flex-start;font-size:.9rem;color:#2a2a2a;margin-top:.9rem;line-height:1.5}
 .lot-sale .legend-mark{margin-top:.3rem}
+.lot-sale-sub{font-size:.84rem;color:var(--muted);margin:.3rem 0 0 1.3rem;line-height:1.5}
+.lot-contact{margin:.7rem 0 0 1.3rem;padding:.8rem 1rem;background:var(--cream-soft);border-radius:3px;font-size:.92rem}
+.lot-contact-role{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.lot-contact-name{margin-top:.3rem;color:var(--forest-deep)}
+.lot-contact-phone{color:#2a2a2a;font-variant-numeric:tabular-nums}
+.lot-contact-note{font-size:.74rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
 .lot-company{font-size:.86rem;color:#3a3a3a;margin-top:.8rem;padding-left:1rem;border-left:2px solid var(--line)}
 .lot-note{font-size:.9rem;color:#3a3a3a;margin-top:1rem;line-height:1.6}
 .lot-price{margin-top:1.5rem;padding:1.2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}

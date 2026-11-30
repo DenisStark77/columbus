@@ -22,6 +22,10 @@
     'card.fresh': 'Data as of {date}. Records may have changed. An up-to-date check of this lot is part of the paid report.',
     'card.company': 'Registered owner is a company; a company check is part of the report.',
     'card.sale': 'A for-sale sign stands on this lot. We saw it on {date}.',
+    'card.sale.report': 'The seller\'s contact is in the lot report.',
+    'card.contact.owner': 'Sold by the owner',
+    'card.contact.agent': 'Sold by an agent',
+    'card.contact.note': 'The contact is shown at the seller\'s request, for a fee. It does not affect the colour of the check.',
     'card.price.label': 'Price range · land only',
     'card.price.sub': 'median {median} · five comparable closed sales · calculated {date}',
     'card.price.note': 'Not estimated: the comparable-sales method is built for standard lots of about 5,000 m² and does not apply to this parcel.',
@@ -231,6 +235,16 @@
     if (approx[lot]) h += '<p class="lot-approx">' + esc(t('card.approx')) + '</p>';
     if (isForSale(lot)) {
       h += '<p class="lot-sale"><span class="legend-mark"></span><span>' + esc(t('card.sale', { date: fmtDate(rec.for_sale.seen_on) })) + '</span></p>';
+      /* a contact appears only when the seller asked for it and paid; hidden once listed_until has passed */
+      var c = rec.for_sale.contact, today = new Date().toISOString().slice(0, 10);
+      if (c && c.phone && (!c.listed_until || c.listed_until >= today)) {
+        h += '<div class="lot-contact"><div class="lot-contact-role">' + esc(t(c.role === 'agent' ? 'card.contact.agent' : 'card.contact.owner')) + '</div>';
+        if (c.name) h += '<div class="lot-contact-name">' + esc(c.name) + '</div>';
+        h += '<div class="lot-contact-phone">' + esc(c.phone) + '</div>';
+        h += '<p class="lot-contact-note">' + esc(t('card.contact.note')) + '</p></div>';
+      } else {
+        h += '<p class="lot-sale-sub">' + esc(t('card.sale.report')) + '</p>';
+      }
     }
 
     if (rec.owner_is_company) h += '<p class="lot-company">' + esc(t('card.company')) + '</p>';
@@ -368,9 +382,16 @@
       var commonGeo = { type: 'FeatureCollection', features: geo.features.filter(function (f) { return f.properties.kind === 'common'; }) };
 
       /* local layout check only: http://localhost:8000/?sale=47,101 marks those lots as for sale.
-         Ignored on the live site; the real marks come from for_sale in the data. */
+         A trailing c (47c) adds a sample paid contact. Ignored on the live site. */
       var devSale = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('sale');
-      if (devSale) devSale.split(',').forEach(function (n) { n = n.trim(); if (info[n]) info[n].for_sale = { seen_on: dataAsOf }; });
+      if (devSale) devSale.split(',').forEach(function (n) {
+        n = n.trim();
+        var withContact = /c$/.test(n) && !info[n];
+        if (withContact) n = n.slice(0, -1);
+        if (!info[n]) return;
+        info[n].for_sale = { seen_on: dataAsOf };
+        if (withContact) info[n].for_sale.contact = { role: 'owner', name: 'Sample contact', phone: '+506 0000-0000', listed_until: '2099-01-01' };
+      });
       anySale = Object.keys(info).some(isForSale);
 
       L.geoJSON(commonGeo, { style: commonStyle, interactive: false }).addTo(map);
