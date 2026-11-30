@@ -14,8 +14,8 @@
   --s-green:#4c8a5f;
   --s-yellow:#d9a441;
   --s-yellow-ink:#a9772a;  /* the same hue, dark enough for large text on cream */
-  --s-orange:#d4702a;
-  --s-red:#b8503f;
+  --s-orange:#dd7622;
+  --s-red:#c1272d;
   --s-nodata:#d6d2c9;   /* neutral: common land, default borders */
 }
 *{box-sizing:border-box;margin:0;padding:0}

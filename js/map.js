@@ -5,7 +5,7 @@
    Nothing is copied from the per-lot status_text strings. */
 (function () {
   var CENTER = [9.57969, -84.53876];
-  var COLORS = { green: '#4c8a5f', yellow: '#d9a441', orange: '#d4702a', red: '#b8503f' };
+  var COLORS = { green: '#4c8a5f', yellow: '#d9a441', orange: '#dd7622', red: '#c1272d' };
   var NEUTRAL = '#d6d2c9';   /* common land (the entrance) and a lot without a record */
   var LOCALES = { en: 'en-GB', es: 'es-CR', ru: 'ru-RU' };
   var SALE_INK = '#142821';
@@ -128,9 +128,12 @@
   function dash(lot) { return approx[lot] ? '5 4' : null; }
   function baseStyle(feature) {
     var lot = feature.properties.lot;
-    var fill = fillFor(statusKey(info[lot]));
+    var key = statusKey(info[lot]);
+    var fill = fillFor(key);
     if (anySale && isForSale(lot)) return { fillColor: fill, fillOpacity: .9, color: SALE_INK, weight: 1.5, opacity: 1, dashArray: dash(lot) };
-    return { fillColor: fill, fillOpacity: anySale ? .45 : .55, color: '#ffffff', weight: 1.2, opacity: .9, dashArray: dash(lot) };
+    /* the two red lots are tiny at the overview zoom: denser fill so they read as red, not pink */
+    var op = key === 'red' ? (anySale ? .65 : .8) : (anySale ? .45 : .55);
+    return { fillColor: fill, fillOpacity: op, color: '#ffffff', weight: 1.2, opacity: .9, dashArray: dash(lot) };
   }
   function hoverStyle(lot) { return { weight: 2.2, fillOpacity: isForSale(lot) ? .95 : (anySale ? .6 : .7), dashArray: dash(lot) }; }
   function selectedStyle(lot) { return { weight: 3, color: '#1f3a2e', fillOpacity: isForSale(lot) ? .92 : .78, dashArray: dash(lot) }; }

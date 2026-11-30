@@ -253,7 +253,7 @@ changes the price method, and was not adopted — see Open items. `checked_on` (
 ## Tone & design conventions
 
 - Typography: Cormorant Garamond display serif paired with Inter for body. Italic + gold for emphasis words.
-- Palette tokens: `--forest`, `--forest-deep`, `--cream`, `--cream-soft`, `--clay`, `--gold`, `--gold-soft`.
+- Palette tokens: `--forest`, `--forest-deep`, `--cream`, `--cream-soft`, `--clay`, `--gold`, `--gold-soft`. Status colours (`--s-green` #4c8a5f, `--s-yellow` #d9a441, `--s-orange` #dd7622, `--s-red` #c1272d) are duplicated in `COLORS` in js/map.js; keep both in step. Chosen so that yellow/orange and orange/red stay apart under protan, deutan and tritan vision (OKLab distance ≥ 8); red lots are drawn with a denser fill.
 - First-person "we" voice throughout. **No names on the site.** The first screen shows the family on the terrace of the house (a wide shot, Denis's choice, 2026-11-30); the lot from above and the tent at dusk illustrate "come and see". No close-up faces, no new photos of people without his word.
 - In prose the word is "lot" ("участок" in RU); "Lot N" / "Лот N" stays only as the number label in the card. Russian texts are approved by Denis and go in verbatim; EN and ES are translations he approves.
 - No exclamation marks. No "discover/explore/unlock" sales verbs. No emojis.
