@@ -82,13 +82,16 @@ ground"; the way it is measured is never named — not "walk", "GPS", "phone",
 "drone", "from the road" — in any language. All prices live in `window.PRICES`
 (`js/site.js`) and in `<span data-p="…">` in the markup and dictionaries.
 
-**The for-sale layer.** A lot with `for_sale.seen_on` in `map_public.json` is
-drawn bright with a dark border and a white-ring marker at an interior point;
-all other lots are muted. It is a fact of observation ("a sign stands on the
-lot, seen on <date>"), free for every such lot, independent of the colour and
-of any payment. What the sign says never enters the public file. Without any
-`for_sale` in the data the map looks as before. Local layout check:
-`http://localhost:8000/?sale=47,101` (ignored on the live site).
+**The for-sale layer (decision of 2026-11-30).** A lot with `for_sale.seen_on` in
+`map_public.json` keeps its colour, gets a dark border and a white placard on a
+stem at an interior point: 7 px on the overview, 18 px at zoom 16, the words
+"For sale / En venta / Продаётся" from zoom 17. The other lots are NOT muted
+(muting read as extra statuses). No dollar sign, coin or emoji. It is a fact of
+observation ("a sign stands on the lot, seen on <date>"), free for every such
+lot, independent of the colour and of any payment. What the sign says never
+enters the public file. Without any `for_sale` in the data the map looks as
+before. Local layout check: `http://localhost:8000/?sale=47,101` (ignored on
+the live site; `&mute=1` and `&mark=ring` show the rejected variants).
 
 **Disclosure ("How we earn", decision of 2026-11-30).** Denis owns lots 47 and
 123, both green by the same rule as every lot. Buyers pay for calls, visits and

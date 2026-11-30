@@ -9,6 +9,10 @@
   var NEUTRAL = '#d6d2c9';   /* common land (the entrance) and a lot without a record */
   var LOCALES = { en: 'en-GB', es: 'es-CR', ru: 'ru-RU' };
   var SALE_INK = '#142821';
+  /* for-sale layer (decision of 2026-11-30): colours stay the same for every lot, a lot with a sign gets a
+     dark border and a white placard on a stem that grows with the zoom and carries "For sale" from zoom 17.
+     Local comparison switches: ?mute=1 dims the other lots, ?mark=ring uses a ring marker. */
+  var MUTE = false, MARK = 'sign';
 
   /* English strings for everything this script writes. ES/RU live in i18n/*.json under the same keys. */
   var EN = {
@@ -56,6 +60,7 @@
     'legend.red': 'Transfers blocked',
     'legend.red.text': 'The registry does not record transfers of this lot, by court order.',
     'legend.sale': 'For sale: a sign stands on the lot',
+    'sale.sign': 'For sale',
     'legend.asof': 'Data as of {date}',
     'counts.title': '{n} lots as of {date}'
   };
@@ -131,11 +136,12 @@
     var key = statusKey(info[lot]);
     var fill = fillFor(key);
     if (anySale && isForSale(lot)) return { fillColor: fill, fillOpacity: .9, color: SALE_INK, weight: 1.5, opacity: 1, dashArray: dash(lot) };
+    var muted = anySale && MUTE;
     /* the two red lots are tiny at the overview zoom: denser fill so they read as red, not pink */
-    var op = key === 'red' ? (anySale ? .65 : .8) : (anySale ? .45 : .55);
+    var op = key === 'red' ? (muted ? .65 : .8) : (muted ? .45 : .55);
     return { fillColor: fill, fillOpacity: op, color: '#ffffff', weight: 1.2, opacity: .9, dashArray: dash(lot) };
   }
-  function hoverStyle(lot) { return { weight: 2.2, fillOpacity: isForSale(lot) ? .95 : (anySale ? .6 : .7), dashArray: dash(lot) }; }
+  function hoverStyle(lot) { return { weight: 2.2, fillOpacity: isForSale(lot) ? .95 : (anySale && MUTE ? .6 : .7), dashArray: dash(lot) }; }
   function selectedStyle(lot) { return { weight: 3, color: '#1f3a2e', fillOpacity: isForSale(lot) ? .92 : .78, dashArray: dash(lot) }; }
   /* the entrance: common land of the community, no status, not clickable */
   function commonStyle() { return { fillColor: NEUTRAL, fillOpacity: .5, color: '#ffffff', weight: 1, opacity: .9 }; }
@@ -312,31 +318,60 @@
     sync();
   }
 
-  /* for-sale marker: white disc, dark ring, dark dot; same size at any zoom, smaller at 15, hidden below;
-     not interactive, so a click lands on the lot underneath */
+  /* for-sale marker, two forms. 'ring': white disc, dark ring, dark dot. 'sign': a small white placard on
+     a stem, like the sign on the lot. Same size on screen at any zoom, smaller at 15 and 14; not interactive,
+     so a click lands on the lot underneath */
+  /* small placard (no text) for the far zooms; the stem stands on the point */
+  function signIcon(w) {
+    var h = Math.round(w * 13 / 14);
+    return L.divIcon({
+      className: 'sale-sign',
+      html: '<svg viewBox="0 0 14 13" width="' + w + '" height="' + h + '" aria-hidden="true"><rect x="1" y="1" width="12" height="8" rx="1.5" fill="#fff" stroke="' + SALE_INK + '" stroke-width="1.6"/><path d="M7 9v4" stroke="' + SALE_INK + '" stroke-width="1.6"/></svg>',
+      iconSize: [w, h], iconAnchor: [w / 2, h]
+    });
+  }
+  /* placard with the words, from zoom 17: a 0×0 icon at the point, the label hangs above it (css .sale-sign-text) */
+  function signTextIcon(big) {
+    return L.divIcon({
+      className: 'sale-sign' + (big ? ' big' : ''),
+      html: '<span class="sale-sign-text">' + esc(t('sale.sign')) + '</span>',
+      iconSize: [0, 0], iconAnchor: [0, 0]
+    });
+  }
+  function signFor(z) {
+    if (z >= 17) return signTextIcon(z >= 18);
+    return signIcon(z >= 16 ? 18 : (z >= 15 ? 10 : 7));
+  }
   function addSaleMarks(data) {
     saleGroup = L.layerGroup();
     data.features.forEach(function (f) {
       var lot = f.properties.lot;
       if (!isForSale(lot)) return;
       var p = interiorPoint(f);
+      if (MARK === 'sign') {
+        var mk = L.marker(p, { pane: 'sale', icon: signIcon(18), interactive: false, keyboard: false });
+        saleMarks.push([mk]);
+        saleGroup.addLayer(mk);
+        return;
+      }
       var outer = L.circleMarker(p, { pane: 'sale', radius: 7, color: SALE_INK, weight: 1.5, fillColor: '#ffffff', fillOpacity: 1, interactive: false });
       var inner = L.circleMarker(p, { pane: 'sale', radius: 2.5, stroke: false, fillColor: SALE_INK, fillOpacity: 1, interactive: false });
       saleMarks.push([outer, inner]);
       saleGroup.addLayer(outer); saleGroup.addLayer(inner);
     });
-    /* zoom 16+: full mark; 15: smaller; 14 (the overview): a small dot that does not cover the neighbours */
+    /* the mark grows with the zoom: a 7 px placard on the overview, the words from zoom 17 */
     function sync() {
       var z = map.getZoom();
-      var r = z >= 16 ? 7 : (z >= 15 ? 4.5 : 3);
       saleMarks.forEach(function (m) {
-        m[0].setRadius(r);
+        if (MARK === 'sign') { m[0].setIcon(signFor(z)); return; }
+        m[0].setRadius(z >= 16 ? 7 : (z >= 15 ? 4.5 : 3));
         m[1].setRadius(z >= 16 ? 2.5 : 1.5);
         m[1].setStyle({ fillOpacity: z >= 15 ? 1 : 0 });
       });
       if (!map.hasLayer(saleGroup)) saleGroup.addTo(map);
     }
     map.on('zoomend', sync);
+    document.addEventListener('langchange', sync);
     sync();
   }
 
@@ -386,7 +421,10 @@
 
       /* local layout check only: http://localhost:8000/?sale=47,101 marks those lots as for sale.
          A trailing c (47c) adds a sample paid contact. Ignored on the live site. */
-      var devSale = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('sale');
+      var devQ = new URLSearchParams(location.search), isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+      var devSale = isLocal && devQ.get('sale');
+      if (isLocal && devQ.get('mute') === '1') MUTE = true;
+      if (isLocal && devQ.get('mark') === 'ring') MARK = 'ring';
       if (devSale) devSale.split(',').forEach(function (n) {
         n = n.trim();
         var withContact = /c$/.test(n) && !info[n];
@@ -437,5 +475,10 @@
   }
 
   document.addEventListener('DOMContentLoaded', init);
-  window.CHMap = { select: select, zoom: function () { return map ? map.getZoom() : null; } };
+  window.CHMap = {
+    select: select,
+    zoom: function () { return map ? map.getZoom() : null; },
+    /* local checks: centre on a lot at a zoom level */
+    focus: function (lot, z) { if (map && layers[lot]) map.setView(layers[lot].getBounds().getCenter(), z); }
+  };
 })();
