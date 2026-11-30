@@ -7,7 +7,9 @@
   "Price range = five comparable closed sales, declared prices indexed to the 2024-2026 level and normalised to a standard 5000 m2 lot. Land only; buildings are not valued.",
   "Relief (SRTM 30 m) and cover (satellite image, date unknown) are automatic estimates.",
   "owner_is_company: registered owner is a company; a company check is part of the paid report.",
-  "Yellow (Findings) and orange (Significant findings) group several kinds of findings; the specific reason is given only in the lot report."
+  "Yellow (Findings) and orange (Significant findings) group several kinds of findings; the specific reason is given only in the lot report.",
+  "Lot numbers that never became separate registry parcels (18-24, 29, 51, 52, 55) are not listed. Lot 17 is one 5.7 ha parcel. \"63-64\" is one parcel formed in 2007 from former lots 63 and 64; \"53A\" was split from lot 53 in 2024. These two ids are strings, all other lot ids are numbers.",
+  "price_range_note is present where no price range is given."
  ],
  "lots": [
   {
@@ -341,49 +343,8 @@
    "owner_is_company": true,
    "relief": "flat",
    "cover": "forest",
-   "borders_river": true
-  },
-  {
-   "lot": 18,
-   "status": "special",
-   "status_text": "Not a separate registry parcel: registered as one parcel together with lot 17",
-   "checked_on": "2026-11-24"
-  },
-  {
-   "lot": 19,
-   "status": "special",
-   "status_text": "Not a separate registry parcel: registered as one parcel together with lot 17",
-   "checked_on": "2026-11-24"
-  },
-  {
-   "lot": 20,
-   "status": "special",
-   "status_text": "Not a separate registry parcel: registered as one parcel together with lot 17",
-   "checked_on": "2026-11-24"
-  },
-  {
-   "lot": 21,
-   "status": "special",
-   "status_text": "Not a separate registry parcel: registered as one parcel together with lot 17",
-   "checked_on": "2026-11-24"
-  },
-  {
-   "lot": 22,
-   "status": "special",
-   "status_text": "Not a separate registry parcel: registered as one parcel together with lot 17",
-   "checked_on": "2026-11-24"
-  },
-  {
-   "lot": 23,
-   "status": "special",
-   "status_text": "Not a separate registry parcel: registered as one parcel together with lot 17",
-   "checked_on": "2026-11-24"
-  },
-  {
-   "lot": 24,
-   "status": "special",
-   "status_text": "Not a separate registry parcel: registered as one parcel together with lot 17",
-   "checked_on": "2026-11-24"
+   "borders_river": true,
+   "price_range_note": "Not estimated: the comparable-sales method is built for standard lots of about 5,000 m2 and does not apply to this parcel."
   },
   {
    "lot": 25,
@@ -906,6 +867,28 @@
    }
   },
   {
+   "lot": "53A",
+   "finca": "6-263139-000",
+   "area_m2": 5009.0,
+   "plano": "P-0012076-2024",
+   "checked_on": "2026-11-30",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "relief": "",
+   "cover": "",
+   "borders_river": true,
+   "price_range_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 65000,
+    "comparables": 5,
+    "match": "nearest"
+   },
+   "registered_since": 2024,
+   "origin_note": "Registered in 2024 as a separate parcel split from lot 53."
+  },
+  {
    "lot": 54,
    "finca": "6-148820-000",
    "area_m2": 5029.63,
@@ -1057,31 +1040,23 @@
    "relief": "low ground between hills",
    "cover": "",
    "borders_river": false,
-   "price_range_usd": {
-    "min": 39500,
-    "median": 41000,
-    "max": 77000,
-    "comparables": 5,
-    "match": "relief+cover"
-   }
+   "price_range_note": "Not estimated: the comparable-sales method is built for standard lots of about 5,000 m2 and does not apply to this parcel.",
+   "origin_note": "Remainder of the original lot 62: in 2007 part of it went into the merged parcel 63-64."
   },
   {
-   "lot": 63,
-   "finca": "6-148829-000",
-   "area_m2": null,
-   "plano": "",
-   "checked_on": "2026-11-24",
-   "status": "special",
-   "status_text": "Registry parcel closed in 2007 (merged into another parcel)"
-  },
-  {
-   "lot": 64,
-   "finca": "6-148830-000",
-   "area_m2": null,
-   "plano": "",
-   "checked_on": "2026-11-24",
-   "status": "special",
-   "status_text": "Registry parcel closed in 2007 (merged into another parcel)"
+   "lot": "63-64",
+   "finca": "6-155807-000",
+   "area_m2": 11355.14,
+   "plano": "P-1217366-2007",
+   "checked_on": "2026-11-30",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "relief": "",
+   "cover": "",
+   "borders_river": false,
+   "price_range_note": "Not estimated: the comparable-sales method is built for standard lots of about 5,000 m2 and does not apply to this parcel.",
+   "origin_note": "One registry parcel since 2007, formed by merging the former lots 63 and 64."
   },
   {
    "lot": 65,

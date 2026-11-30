@@ -18,7 +18,7 @@ Not a digital service, not a listings board, not the HOA.
 **Entry point: the map.** The home page tells one story — rumours speak about
 the whole community, documents speak about specific lots — and the clickable lot
 map is its centrepiece. Every lot shows, without registration: the colour of the
-check on a given date (four colours plus grey), a price range from five
+check on a given date (four colours), a price range from five
 comparable closed sales, area, plano number, relief, cover. Three tiers:
 1. Map — free, no registration.
 2. Registration — email, name, explicit consent to be contacted, optional
@@ -46,10 +46,11 @@ Revisit a CR gateway (Onvopay / Tilopay) only when requests exceed a few per
 month. Gumroad and Cal.com are no longer on the site.
 
 **Registry data rules (hard).**
-- Four colours plus grey, names from the `legend` block of `map_public.json`
+- Four colours, names from the `legend` block of `map_public.json`
   (EN/ES/RU): green "No findings", yellow "Findings", orange "Significant
-  findings", red "Transfers blocked" (inmovilización only); special (grey) for
-  lots that are not separate parcels. The colour weighs the National Registry
+  findings", red "Transfers blocked" (inmovilización only). Every outline on the
+  map is a registry parcel; numbers that never became parcels (18–24, 29, 51,
+  52, 55) are not drawn. The colour weighs the National Registry
   and the Garabito municipal tax portal. Green = nothing found in the sources
   checked, nothing else. Yellow and orange group several kinds of findings; the
   specific reason for a lot is never named publicly, only in the lot report.
@@ -108,7 +109,7 @@ way as of Nov 2026). Footer on every page: "Not affiliated with the Columbus
 Heights HOA."
 
 **Public repository rules.** Only `map_public.json`, `stats_public.json`,
-`lots_public.json` may be committed. Never: HANDOFF.md, `*_internal*.json`,
+`lots_public.json`, `lots_geometry_public.geojson` may be committed. Never: HANDOFF.md, `*_internal*.json`,
 owner tables, anything from the HOA folder, raw registry extracts, `.env`.
 
 **Platform.** Stage 0: static files on GitHub Pages, forms via Tally.
@@ -142,7 +143,7 @@ request.html        service request (Tally), prefilled from ?lot=N&service=…
 disagree.html       "disagree with the estimate" (Tally), prefilled from ?lot=N
 css/site.css        shared styles: tokens, nav, intro band, map + card, steps, owners, FAQ,
                     footer, prose pages, charts, forms
-js/map.js           Leaflet 1.9.4 + OSM tiles; joins data/lots.json (geometry, lot number)
+js/map.js           Leaflet 1.9.4 + OSM tiles; joins data/lots_geometry_public.geojson (outlines, lot id)
                     with data/map_public.json; legend names/texts from its `legend` block,
                     the rest keyed; four counts for the home page; for-sale layer; deep link #lot=N
 js/i18n.js          EN lives in the markup; ES/RU come from i18n/*.json via data-i18n (text)
@@ -150,29 +151,37 @@ js/i18n.js          EN lives in the markup; ES/RU come from i18n/*.json via data
 js/site.js          reveal on scroll, FAQ accordion, active nav link, window.PRICES + [data-p] fill
 js/market.js        inline-SVG charts + tables; purchases per year shown from 2019
 i18n/es.json, i18n/ru.json   every key (JS-built strings have EN defaults inside the JS)
-data/lots.json      GeoJSON, 223 polygons, properties {lot}
-data/map_public.json  per lot: status (green/yellow/orange/red/special), status_text (EN, not
-                    used by the site), checked_on, area_m2, plano, relief, cover, borders_river,
-                    owner_is_company, price_range_usd, optional for_sale {seen_on, contact?};
-                    top level: data_as_of, notes, legend {green,yellow,orange,red: en/es/ru names,
-                    text_* long texts, full_* for orange}
+data/lots_geometry_public.geojson   cadastral outlines (SIRI), 213 polygons: 212 lots + the
+                    entrance; properties {lot: string ("47", "53A", "63-64", "entrance"),
+                    kind: lot|common, source: cadastre|approx, note}. Lot 41 is `approx`
+                    (its polygon is the 1.6 ha unassigned area around it; use area_m2 from the data)
+data/map_public.json  212 lots; lot is a number except "53A" and "63-64" (join by String(lot));
+                    per lot: status (green/yellow/orange/red), status_text (EN, not used by the
+                    site), checked_on, area_m2, plano, finca, relief, cover, borders_river,
+                    owner_is_company, price_range_usd or price_range_note, optional origin_note,
+                    registered_since, for_sale {seen_on, contact?}; top level: data_as_of, notes,
+                    legend {green,yellow,orange,red: en/es/ru names, text_* long texts, full_* for orange}
 data/stats_public.json, data/lots_public.json   public snapshot files
 images/             hero, day, place, house, solar, garden, kitchen (see pipeline note below)
 ```
 
 Nav and footer are copied into every page — change all six files together.
 
-**Lot card rules (js/map.js).** Status key = `status` from map_public.json, with `special`
-split by lot number (18–24 → "one parcel with lot 17", 63–64 → "merged in 2007"). No per-lot
-overrides. The status line: green = the legend's long text; yellow = name + "Details in the
-lot report"; orange = `full_*` + the same suffix; red = name. Yellow/orange/red get a
-`<details>` "What this colour means" with the legend's long text. Lots that exist in the
-geometry but not in map_public.json (29, 51, 52, 55) show "no record in this snapshot". Lot
-17 has no price range. Every card shows `checked_on` and the freshness line directly under
-the status, then the for-sale line if any. Company-owned lots get the company line. Three
-quiet links: method, talk to us (request?service=call), order a lot report
-(request?service=report). Legend items with a long text are buttons that open it under the
-legend; the four counts and the "{n} lots as of {date}" title are computed from the data.
+**Lot card rules (js/map.js).** The lot id is a string everywhere (`#lot=63-64`,
+`request.html?lot=53A`). Status key = `status` from map_public.json; no special or grey
+states, no per-lot overrides. The status line: green = the legend's long text; yellow = name
++ "Details in the lot report"; orange = `full_*` + the same suffix; red = name.
+Yellow/orange/red get a `<details>` "What this colour means" with the legend's long text.
+`origin_note` (53A, 63-64) is one line under the area, keyed `origin.<id>` with the data's EN
+text as fallback. A lot with `price_range_note` (17, 63-64) shows the keyed translation of
+that note instead of a range. Lot 41 (`source: approx`) has a dashed border and the line
+"Approximate outline…" under the status. The entrance (`kind: common`) is drawn neutral,
+without status, label or click, and is not counted. Every card shows `checked_on` and the
+freshness line directly under the status, then the for-sale line if any. Company-owned lots
+get the company line. Three quiet links: method, talk to us (request?service=call), order a
+lot report (request?service=report). Legend items with a long text are buttons that open it
+under the legend; the four counts and the "{n} lots as of {date}" title are computed from
+the data (212 = green + yellow + orange + red).
 
 **Image pipeline.** Python PIL with `ImageOps.exif_transpose`, `thumbnail()` to a max box,
 JPEG quality 55–75, progressive. Wrappers use `overflow:hidden` + `object-fit:cover`.
@@ -198,7 +207,7 @@ JPEG quality 55–75, progressive. Wrappers use `overflow:hidden` + `object-fit:
 Registry extracts, owner tables, internal flags, the comparable-sales dataset and HOA data
 live in a folder on Denis's Mac and are never committed (`.gitignore` guards the obvious
 names). Publishing a new snapshot = copy `map_public.json`, `stats_public.json`,
-`lots_public.json` into `data/`; `data_as_of` and per-lot `checked_on` travel with the files.
+`lots_public.json` and, when outlines change, `lots_geometry_public.geojson` into `data/`; `data_as_of` and per-lot `checked_on` travel with the files.
 Known wrinkles: `stats_public.json` still carries a five-category
 `registry_status_summary` (with a key named `lots_with_fraud_prevention_note`) that the site
 no longer reads — the market page counts the four colours from `map_public.json` instead; a
@@ -213,11 +222,11 @@ changes the price method, and was not adopted — see Open items. `checked_on` (
 - Create the two Tally forms; replace the placeholder IDs in `request.html` / `disagree.html`.
 - Git history still holds the contact names and phones removed from `data/lots.json` on
   2026-11-25; rewriting history was not done.
-- Lots 29, 51, 52, 55 are on the map but absent from the snapshot — confirm in the pipeline.
 - Data questions for the Cowork session (2026-11-30): which `stats_public.json` is current
   (the repo's 2026-11-24 or the folder's 2026-11-28 with renamed keys and colones deeds
   included); whether `checked_on` should move to the municipal-portal check date; `text_*`
-  for red and a `special` entry in the `legend` block, so the site stops carrying them.
+  for red in the `legend` block, so the site stops carrying it; relief and cover for 53A
+  and 63-64 (empty in the snapshot, shown as "—").
 - Queue 2 (after the lawyer): "what the documents showed" section, the "scam" FAQ, the
   seller's contact in the lot card, the new earning scheme on how-we-earn.html. Queue 3
   (after data): relief in the report, "we update monthly", the sample report button.

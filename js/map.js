@@ -1,12 +1,12 @@
-/* Lot map: geometry from data/lots.json, everything about a lot from data/map_public.json,
-   joined by lot number. Status names and the long legend texts come from the `legend` block of
-   map_public.json (en / es / ru); the few strings the data does not carry are keyed here and
-   translated in i18n/*.json. Nothing is copied from the per-lot status_text strings. */
+/* Lot map: cadastral outlines from data/lots_geometry_public.geojson, everything about a lot
+   from data/map_public.json, joined by the lot id as a string ("47", "53A", "63-64"). Status
+   names and the long legend texts come from the `legend` block of map_public.json (en / es /
+   ru); the few strings the data does not carry are keyed here and translated in i18n/*.json.
+   Nothing is copied from the per-lot status_text strings. */
 (function () {
-  var CENTER = [9.581195, -84.537217];
-  var COLORS = { green: '#4c8a5f', yellow: '#d9a441', orange: '#d4702a', red: '#b8503f', special: '#9a9a9a', nodata: '#d6d2c9' };
-  var SPECIAL_WITH_17 = [18, 19, 20, 21, 22, 23, 24];
-  var SPECIAL_MERGED = [63, 64];
+  var CENTER = [9.57969, -84.53876];
+  var COLORS = { green: '#4c8a5f', yellow: '#d9a441', orange: '#d4702a', red: '#b8503f' };
+  var NEUTRAL = '#d6d2c9';   /* common land (the entrance) and a lot without a record */
   var LOCALES = { en: 'en-GB', es: 'es-CR', ru: 'ru-RU' };
   var SALE_INK = '#142821';
 
@@ -19,19 +19,16 @@
     'card.plano': 'survey plan (plano) {p}',
     'card.details': 'Details in the lot report',
     'card.meaning': 'What this colour means',
-    'status.special_with_17': 'Not a separate registry parcel: registered as one parcel together with lot 17',
-    'status.special_merged': 'Registry parcel closed in 2007 (merged into another parcel)',
-    'status.nodata': 'No record for this lot number in the current snapshot',
     'card.fresh': 'Data as of {date}. Records may have changed. An up-to-date check of this lot is part of the paid report.',
     'card.company': 'Registered owner is a company; a company check is part of the report.',
     'card.sale': 'A for-sale sign stands on this lot. We saw it on {date}.',
     'card.price.label': 'Price range · land only',
     'card.price.sub': 'median {median} · five comparable closed sales · calculated {date}',
-    'card.price.none17': 'No price range: a 5.7 ha registry parcel (finca) covering lots 17–24 falls outside the standard-lot method.',
+    'card.price.note': 'Not estimated: the comparable-sales method is built for standard lots of about 5,000 m² and does not apply to this parcel.',
     'card.price.none': 'No price range calculated for this lot.',
-    'card.special.note17': 'Lots 18–24 are drawn on the map but exist in the registry only as part of the single parcel of lot 17.',
-    'card.special.note_merged': 'The map still shows the old outline; the registry has no separate record to check.',
-    'card.nodata.note': 'The lot is drawn on the map, but no parcel with this number was found in the current snapshot. Ask us and we will look it up.',
+    'origin.53A': 'Registered in 2024 as a separate parcel split from lot 53.',
+    'origin.63-64': 'One registry parcel since 2007, formed by merging the former lots 63 and 64.',
+    'card.approx': 'Approximate outline: the cadastral map has no separate outline for this lot.',
     'card.relief': 'Relief',
     'card.cover': 'Cover',
     'card.river': 'River',
@@ -48,16 +45,12 @@
     'card.link.method': 'How this estimate was made',
     'card.link.talk': 'Talk to us',
     'card.link.report': 'Order a lot report',
-    'card.link.lot17': 'See lot 17',
     /* legend names for green / yellow / orange / red come from the data; these are fallbacks */
     'legend.green': 'No findings',
     'legend.yellow': 'Findings',
     'legend.orange': 'Significant findings',
     'legend.red': 'Transfers blocked',
     'legend.red.text': 'The registry does not record transfers of this lot, by court order.',
-    'legend.special': 'Not a separate parcel',
-    'legend.special.text': 'Registered together with a neighbouring lot, or closed when parcels were merged.',
-    'legend.nodata': 'No record',
     'legend.sale': 'For sale: a sign stands on the lot',
     'legend.asof': 'Data as of {date}',
     'counts.title': '{n} lots as of {date}'
@@ -93,19 +86,12 @@
     });
   }
 
-  var map, layers = {}, info = {}, legendData = {}, dataAsOf = '', selected = null, legendOpen = null,
+  var map, layers = {}, info = {}, approx = {}, legendData = {}, dataAsOf = '', selected = null, legendOpen = null,
       labelGroup, saleGroup, saleMarks = [], anySale = false, cardEl, legendEl;
 
   /* ---- status and legend wording ---- */
-  function statusKey(lot, rec) {
-    if (!rec) return 'nodata';
-    if (rec.status === 'special') return SPECIAL_WITH_17.indexOf(lot) >= 0 ? 'special_with_17' : 'special_merged';
-    return COLORS[rec.status] ? rec.status : 'nodata';
-  }
-  function colorClass(key) {
-    if (key.indexOf('special') === 0) return 'special';
-    return COLORS[key] ? key : 'nodata';
-  }
+  function statusKey(rec) { return rec && COLORS[rec.status] ? rec.status : null; }
+  function fillFor(key) { return key ? COLORS[key] : NEUTRAL; }
   function legendEntry(k) { return legendData && legendData[k] ? legendData[k] : null; }
   function legendName(k) {
     var e = legendEntry(k), l = lang();
@@ -134,14 +120,18 @@
   /* ---- for-sale layer: present only when a lot carries for_sale.seen_on ---- */
   function isForSale(lot) { var r = info[lot]; return !!(r && r.for_sale && r.for_sale.seen_on); }
 
+  /* lot 41 has no outline of its own in the cadastre: dashed border on every state */
+  function dash(lot) { return approx[lot] ? '5 4' : null; }
   function baseStyle(feature) {
     var lot = feature.properties.lot;
-    var fill = COLORS[colorClass(statusKey(lot, info[lot]))];
-    if (anySale && isForSale(lot)) return { fillColor: fill, fillOpacity: .9, color: SALE_INK, weight: 1.5, opacity: 1 };
-    return { fillColor: fill, fillOpacity: anySale ? .45 : .55, color: '#ffffff', weight: 1.2, opacity: .9 };
+    var fill = fillFor(statusKey(info[lot]));
+    if (anySale && isForSale(lot)) return { fillColor: fill, fillOpacity: .9, color: SALE_INK, weight: 1.5, opacity: 1, dashArray: dash(lot) };
+    return { fillColor: fill, fillOpacity: anySale ? .45 : .55, color: '#ffffff', weight: 1.2, opacity: .9, dashArray: dash(lot) };
   }
-  function hoverStyle(lot) { return { weight: 2.2, fillOpacity: isForSale(lot) ? .95 : (anySale ? .6 : .7) }; }
-  function selectedStyle(lot) { return { weight: 3, color: '#1f3a2e', fillOpacity: isForSale(lot) ? .92 : .78 }; }
+  function hoverStyle(lot) { return { weight: 2.2, fillOpacity: isForSale(lot) ? .95 : (anySale ? .6 : .7), dashArray: dash(lot) }; }
+  function selectedStyle(lot) { return { weight: 3, color: '#1f3a2e', fillOpacity: isForSale(lot) ? .92 : .78, dashArray: dash(lot) }; }
+  /* the entrance: common land of the community, no status, not clickable */
+  function commonStyle() { return { fillColor: NEUTRAL, fillOpacity: .5, color: '#ffffff', weight: 1, opacity: .9 }; }
 
   /* A point inside the polygon (lots are narrow and bent, the bbox centre can fall outside):
      the midpoint of the longest horizontal chord among nine scanlines. */
@@ -172,7 +162,7 @@
   /* ---- rendering ---- */
   function renderLegend() {
     if (!legendEl) return;
-    var keys = ['green', 'yellow', 'orange', 'red', 'special', 'nodata'];
+    var keys = ['green', 'yellow', 'orange', 'red'];
     var h = keys.map(function (k) {
       var inner = '<span class="legend-swatch" style="background:' + COLORS[k] + '"></span>' + esc(legendName(k));
       if (!legendText(k)) return '<span class="legend-item">' + inner + '</span>';
@@ -206,41 +196,41 @@
     cardEl.innerHTML = '<div class="lot-empty"><h3>' + esc(t('card.empty.title')) + '</h3><p>' + esc(t('card.empty.text')) + '</p></div>';
   }
 
+  /* one sentence on where a lot came from (53A, 63-64): keyed by lot id, the data's EN text as fallback */
+  function originNote(lot, rec) {
+    if (!rec || !rec.origin_note) return '';
+    var s = t('origin.' + lot);
+    return s === 'origin.' + lot ? rec.origin_note : s;
+  }
+  function lotLink(lot, service) { return 'request.html?lot=' + encodeURIComponent(lot) + '&service=' + service; }
+
   function renderCard(lot) {
     var rec = info[lot];
-    var key = statusKey(lot, rec);
-    var cls = colorClass(key);
+    var key = statusKey(rec);
     var h = '';
 
     h += '<div class="lot-head"><h3>' + esc(t('card.lot', { n: lot })) + '</h3><div class="lot-meta">';
     if (rec && rec.area_m2) h += esc(t('card.area', { a: fmtNum(rec.area_m2) }));
     if (rec && rec.plano) h += '<br>' + esc(t('card.plano', { p: rec.plano }));
     h += '</div></div>';
+    var origin = originNote(lot, rec);
+    if (origin) h += '<p class="lot-origin">' + esc(origin) + '</p>';
 
-    h += '<div class="lot-status s-' + cls + '"><span class="dot"></span><span>' + esc(statusLabel(key)) + '</span></div>';
-    if (rec && rec.checked_on) h += '<p class="lot-fresh">' + esc(t('card.fresh', { date: fmtDate(rec.checked_on) })) + '</p>';
+    if (!rec) {
+      /* an outline without a record in the snapshot: should not happen, say so quietly */
+      h += '<div class="lot-links"><a href="' + lotLink(lot, 'call') + '">' + esc(t('card.link.talk')) + '</a></div>';
+      cardEl.innerHTML = h; return;
+    }
+
+    h += '<div class="lot-status s-' + key + '"><span class="dot"></span><span>' + esc(statusLabel(key)) + '</span></div>';
+    if (rec.checked_on) h += '<p class="lot-fresh">' + esc(t('card.fresh', { date: fmtDate(rec.checked_on) })) + '</p>';
     if (key === 'yellow' || key === 'orange' || key === 'red') {
       var lt = legendText(key);
       if (lt) h += '<details class="lot-meaning"><summary>' + esc(t('card.meaning')) + '</summary><p>' + esc(lt) + '</p></details>';
     }
+    if (approx[lot]) h += '<p class="lot-approx">' + esc(t('card.approx')) + '</p>';
     if (isForSale(lot)) {
       h += '<p class="lot-sale"><span class="legend-mark"></span><span>' + esc(t('card.sale', { date: fmtDate(rec.for_sale.seen_on) })) + '</span></p>';
-    }
-
-    if (key === 'nodata') {
-      h += '<p class="lot-note">' + esc(t('card.nodata.note')) + '</p>';
-      h += '<div class="lot-links"><a href="request.html?lot=' + lot + '&service=call">' + esc(t('card.link.talk')) + '</a></div>';
-      cardEl.innerHTML = h; return;
-    }
-    if (key === 'special_with_17') {
-      h += '<p class="lot-note">' + esc(t('card.special.note17')) + '</p>';
-      h += '<div class="lot-links"><a href="#lot=17" data-lot="17">' + esc(t('card.link.lot17')) + '</a><a href="request.html?lot=' + lot + '&service=call">' + esc(t('card.link.talk')) + '</a></div>';
-      cardEl.innerHTML = h; return;
-    }
-    if (key === 'special_merged') {
-      h += '<p class="lot-note">' + esc(t('card.special.note_merged')) + '</p>';
-      h += '<div class="lot-links"><a href="request.html?lot=' + lot + '&service=call">' + esc(t('card.link.talk')) + '</a></div>';
-      cardEl.innerHTML = h; return;
     }
 
     if (rec.owner_is_company) h += '<p class="lot-company">' + esc(t('card.company')) + '</p>';
@@ -251,7 +241,7 @@
       h += '<div class="lot-price-range">' + esc(fmtMoney(pr.min)) + ' – ' + esc(fmtMoney(pr.max)) + '</div>';
       h += '<div class="lot-price-sub">' + esc(t('card.price.sub', { median: fmtMoney(pr.median), date: fmtDate(dataAsOf) })) + '</div>';
     } else {
-      h += '<div class="lot-price-sub">' + esc(t(lot === 17 ? 'card.price.none17' : 'card.price.none')) + '</div>';
+      h += '<div class="lot-price-sub">' + esc(t(rec.price_range_note ? 'card.price.note' : 'card.price.none')) + '</div>';
     }
     h += '</div>';
 
@@ -263,14 +253,15 @@
 
     h += '<div class="lot-links">';
     h += '<a href="how-we-count.html">' + esc(t('card.link.method')) + '</a>';
-    h += '<a href="request.html?lot=' + lot + '&service=call">' + esc(t('card.link.talk')) + '</a>';
-    h += '<a href="request.html?lot=' + lot + '&service=report">' + esc(t('card.link.report')) + '</a>';
+    h += '<a href="' + lotLink(lot, 'call') + '">' + esc(t('card.link.talk')) + '</a>';
+    h += '<a href="' + lotLink(lot, 'report') + '">' + esc(t('card.link.report')) + '</a>';
     h += '</div>';
     cardEl.innerHTML = h;
   }
 
   function select(lot, opts) {
     opts = opts || {};
+    lot = String(lot);
     var layer = layers[lot];
     if (!layer) return;
     if (selected && selected !== layer) selected.setStyle(baseStyle(selected.feature));
@@ -284,8 +275,8 @@
   }
 
   function lotFromHash() {
-    var m = /^#lot=(\d+)$/.exec(location.hash);
-    return m ? parseInt(m[1], 10) : null;
+    var m = /^#lot=([0-9A-Za-z-]{1,8})$/.exec(location.hash);
+    return m ? m[1] : null;
   }
 
   /* lot numbers, shown from zoom 16; on a for-sale lot the number sits under the marker */
@@ -293,8 +284,9 @@
     labelGroup = L.layerGroup();
     data.features.forEach(function (f) {
       var lot = f.properties.lot;
+      var w = Math.max(22, lot.length * 7 + 4);
       L.marker(interiorPoint(f), {
-        icon: L.divIcon({ className: 'lot-label', html: String(lot), iconSize: [22, 16], iconAnchor: isForSale(lot) ? [11, -8] : [11, 8] }),
+        icon: L.divIcon({ className: 'lot-label', html: esc(lot), iconSize: [w, 16], iconAnchor: isForSale(lot) ? [w / 2, -8] : [w / 2, 8] }),
         interactive: true, keyboard: false
       }).on('click', function () { select(lot, { scroll: true }); }).addTo(labelGroup);
     });
@@ -364,21 +356,25 @@
     });
 
     Promise.all([
-      fetch('data/lots.json').then(function (r) { return r.json(); }),
+      fetch('data/lots_geometry_public.geojson').then(function (r) { return r.json(); }),
       fetch('data/map_public.json').then(function (r) { return r.json(); })
     ]).then(function (res) {
       var geo = res[0], pub = res[1];
       dataAsOf = pub.data_as_of || '';
       legendData = pub.legend || {};
-      (pub.lots || []).forEach(function (rec) { info[rec.lot] = rec; });
+      (pub.lots || []).forEach(function (rec) { info[String(rec.lot)] = rec; });
+      geo.features.forEach(function (f) { f.properties.lot = String(f.properties.lot); if (f.properties.source === 'approx') approx[f.properties.lot] = true; });
+      var lotsGeo = { type: 'FeatureCollection', features: geo.features.filter(function (f) { return f.properties.kind !== 'common'; }) };
+      var commonGeo = { type: 'FeatureCollection', features: geo.features.filter(function (f) { return f.properties.kind === 'common'; }) };
 
       /* local layout check only: http://localhost:8000/?sale=47,101 marks those lots as for sale.
          Ignored on the live site; the real marks come from for_sale in the data. */
       var devSale = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('sale');
-      if (devSale) devSale.split(',').forEach(function (n) { n = parseInt(n, 10); if (info[n]) info[n].for_sale = { seen_on: dataAsOf }; });
-      anySale = Object.keys(info).some(function (n) { return isForSale(parseInt(n, 10)); });
+      if (devSale) devSale.split(',').forEach(function (n) { n = n.trim(); if (info[n]) info[n].for_sale = { seen_on: dataAsOf }; });
+      anySale = Object.keys(info).some(isForSale);
 
-      var gj = L.geoJSON(geo, {
+      L.geoJSON(commonGeo, { style: commonStyle, interactive: false }).addTo(map);
+      var gj = L.geoJSON(lotsGeo, {
         style: baseStyle,
         onEachFeature: function (feature, layer) {
           var lot = feature.properties.lot;
@@ -393,8 +389,8 @@
         }
       }).addTo(map);
       map.fitBounds(gj.getBounds(), { padding: [10, 10] });
-      addSaleMarks(geo);
-      addLabels(geo);
+      addSaleMarks(lotsGeo);
+      addLabels(lotsGeo);
       renderLegend();
       renderCounts();
       renderEmpty();
@@ -408,7 +404,7 @@
       });
       cardEl.addEventListener('click', function (e) {
         var a = e.target.closest('a[data-lot]');
-        if (a) { e.preventDefault(); select(parseInt(a.getAttribute('data-lot'), 10), { pan: true }); }
+        if (a) { e.preventDefault(); select(a.getAttribute('data-lot'), { pan: true }); }
       });
     }).catch(function (err) {
       console.error('Map data failed to load', err);

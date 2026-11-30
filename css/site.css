@@ -16,8 +16,7 @@
   --s-yellow-ink:#a9772a;  /* the same hue, dark enough for large text on cream */
   --s-orange:#d4702a;
   --s-red:#b8503f;
-  --s-special:#9a9a9a;
-  --s-nodata:#d6d2c9;
+  --s-nodata:#d6d2c9;   /* neutral: common land, default borders */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -130,7 +129,8 @@ button.legend-item:hover,button.legend-item[aria-expanded="true"]{color:var(--fo
 .s-yellow{border-left-color:var(--s-yellow)}.s-yellow .dot{background:var(--s-yellow)}
 .s-orange{border-left-color:var(--s-orange)}.s-orange .dot{background:var(--s-orange)}
 .s-red{border-left-color:var(--s-red)}.s-red .dot{background:var(--s-red)}
-.s-special{border-left-color:var(--s-special)}.s-special .dot{background:var(--s-special)}
+.lot-origin{font-size:.84rem;color:#3a3a3a;margin:-.4rem 0 1rem;line-height:1.5}
+.lot-approx{font-size:.8rem;color:var(--muted);margin-top:.6rem;padding-left:.9rem;border-left:2px dashed rgba(31,58,46,.35);line-height:1.5}
 .lot-fresh{font-size:.8rem;color:var(--muted);margin:.7rem 0 0;line-height:1.5}
 .lot-meaning{margin-top:.6rem;font-size:.82rem;color:#3a3a3a}
 .lot-meaning summary{cursor:pointer;color:var(--forest);font-size:.8rem;display:inline;border-bottom:1px dotted rgba(31,58,46,.45)}
