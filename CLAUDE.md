@@ -247,7 +247,7 @@ changes the price method, and was not adopted — see Open items. `checked_on` (
 
 - Typography: Cormorant Garamond display serif paired with Inter for body. Italic + gold for emphasis words.
 - Palette tokens: `--forest`, `--forest-deep`, `--cream`, `--cream-soft`, `--clay`, `--gold`, `--gold-soft`.
-- First-person "we" voice throughout. **No names on the site.** Photos of the house and the tent at dusk are fine; no close-up faces.
+- First-person "we" voice throughout. **No names on the site.** The first screen shows the family on the terrace of the house (a wide shot, Denis's choice, 2026-11-30); the lot from above and the tent at dusk illustrate "come and see". No close-up faces, no new photos of people without his word.
 - In prose the word is "lot" ("участок" in RU); "Lot N" / "Лот N" stays only as the number label in the card. Russian texts are approved by Denis and go in verbatim; EN and ES are translations he approves.
 - No exclamation marks. No "discover/explore/unlock" sales verbs. No emojis.
 - Em dashes are the user's natural style — preserve them.
