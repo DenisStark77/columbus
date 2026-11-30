@@ -3,9 +3,6 @@
   /* Every price on the site in one place. The markup carries the same numbers inside
      <span data-p="key"> for readers without JavaScript; this fills them from here. */
   window.PRICES = {
-    call: 50,          /* 15-minute orientation call */
-    visitHalf: 150,    /* half-day visit, from */
-    visitFull: 250,    /* full day with a meal, from */
     report1: 250,      /* lot report, one lot */
     reportNext: 50,    /* each further lot in the same order */
     reportMax: 5,      /* lots per order, at most */
