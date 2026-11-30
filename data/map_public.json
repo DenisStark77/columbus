@@ -9,7 +9,8 @@
   "owner_is_company: registered owner is a company; a company check is part of the paid report.",
   "Yellow (Findings) and orange (Significant findings) group several kinds of findings; the specific reason is given only in the lot report.",
   "Lot numbers that never became separate registry parcels (18-24, 29, 51, 52, 55) are not listed. Lot 17 is one 5.7 ha parcel. \"63-64\" is one parcel formed in 2007 from former lots 63 and 64; \"53A\" was split from lot 53 in 2024. These two ids are strings, all other lot ids are numbers.",
-  "price_range_note is present where no price range is given."
+  "price_range_note is present where no price range is given.",
+  "Lot 62 (registry parcel 6-148828) is not listed: on the ground it is the main entrance lane of the settlement, not a lot. It is drawn as common land together with the registered entrance parcel."
  ],
  "lots": [
   {
@@ -1027,21 +1028,6 @@
     "comparables": 5,
     "match": "relief+cover"
    }
-  },
-  {
-   "lot": 62,
-   "finca": "6-148828-000",
-   "area_m2": 2036.44,
-   "plano": "P-1102389-2006",
-   "checked_on": "2026-11-24",
-   "status": "orange",
-   "status_text": "Significant findings: extra check needed. Details in the lot report",
-   "owner_is_company": true,
-   "relief": "low ground between hills",
-   "cover": "",
-   "borders_river": false,
-   "price_range_note": "Not estimated: the comparable-sales method is built for standard lots of about 5,000 m2 and does not apply to this parcel.",
-   "origin_note": "Remainder of the original lot 62: in 2007 part of it went into the merged parcel 63-64."
   },
   {
    "lot": "63-64",

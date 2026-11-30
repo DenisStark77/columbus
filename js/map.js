@@ -61,6 +61,7 @@
     'legend.red.text': 'The registry does not record transfers of this lot, by court order.',
     'legend.sale': 'For sale: a sign stands on the lot',
     'sale.sign': 'For sale',
+    'map.entrance': 'Entrance',
     'legend.asof': 'Data as of {date}',
     'counts.title': '{n} lots as of {date}'
   };
@@ -144,7 +145,8 @@
   function hoverStyle(lot) { return { weight: 2.2, fillOpacity: isForSale(lot) ? .95 : (anySale && MUTE ? .6 : .7), dashArray: dash(lot) }; }
   function selectedStyle(lot) { return { weight: 3, color: '#1f3a2e', fillOpacity: isForSale(lot) ? .92 : .78, dashArray: dash(lot) }; }
   /* the entrance: common land of the community, no status, not clickable */
-  function commonStyle() { return { fillColor: NEUTRAL, fillOpacity: .5, color: '#ffffff', weight: 1, opacity: .9 }; }
+  /* common land (the entrance): one neutral fill, no stroke, so that no line runs between its polygons */
+  function commonStyle() { return { fillColor: NEUTRAL, fillOpacity: .5, stroke: false }; }
 
   /* A point inside the polygon (lots are narrow and bent, the bbox centre can fall outside):
      the midpoint of the longest horizontal chord among nine scanlines. */
@@ -302,6 +304,21 @@
     return m ? m[1] : null;
   }
 
+  /* one word on the entrance, shown from zoom 16 like the lot numbers, in the current language */
+  function addCommonLabel(data) {
+    var main = data.features.filter(function (f) { return f.properties.lot === 'entrance-main'; })[0] || data.features[0];
+    if (!main) return;
+    function icon() {
+      var s = t('map.entrance'), w = Math.max(22, s.length * 7 + 6);
+      return L.divIcon({ className: 'lot-label lot-label-common', html: esc(s), iconSize: [w, 16], iconAnchor: [w / 2, 8] });
+    }
+    var mk = L.marker(interiorPoint(main), { icon: icon(), interactive: false, keyboard: false });
+    function sync() { if (map.getZoom() >= 16) { if (!map.hasLayer(mk)) mk.addTo(map); } else if (map.hasLayer(mk)) map.removeLayer(mk); }
+    document.addEventListener('langchange', function () { mk.setIcon(icon()); });
+    map.on('zoomend', sync);
+    sync();
+  }
+
   /* lot numbers, shown from zoom 16; on a for-sale lot the number sits under the marker */
   function addLabels(data) {
     labelGroup = L.layerGroup();
@@ -435,7 +452,18 @@
       });
       anySale = Object.keys(info).some(isForSale);
 
-      L.geoJSON(commonGeo, { style: commonStyle, interactive: false }).addTo(map);
+      /* the entrance: its polygons drawn as one shape, with one label */
+      var commonRings = [];
+      commonGeo.features.forEach(function (f) {
+        var g = f.geometry || {};
+        if (g.type === 'Polygon') commonRings.push(g.coordinates);
+        else if (g.type === 'MultiPolygon') g.coordinates.forEach(function (p) { commonRings.push(p); });
+      });
+      if (commonRings.length) {
+        L.geoJSON({ type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: commonRings } },
+          { style: commonStyle, interactive: false }).addTo(map);
+        addCommonLabel(commonGeo);
+      }
       var gj = L.geoJSON(lotsGeo, {
         style: baseStyle,
         onEachFeature: function (feature, layer) {

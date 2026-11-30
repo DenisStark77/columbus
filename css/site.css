@@ -125,6 +125,7 @@ button.legend-item:hover,button.legend-item[aria-expanded="true"]{color:var(--fo
   background:none;border:none;color:var(--forest-deep);font-weight:600;font-size:10px;
   text-align:center;line-height:16px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;
 }
+.lot-label-common{font-weight:500;letter-spacing:.04em;color:var(--muted)}
 .lot-card{
   background:#fff;border:1px solid var(--line);border-radius:3px;
   padding:1.8rem 1.8rem 1.6rem;min-height:620px;position:sticky;top:5rem;

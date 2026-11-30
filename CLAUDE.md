@@ -50,7 +50,10 @@ month. Gumroad and Cal.com are no longer on the site.
   (EN/ES/RU): green "No findings", yellow "Findings", orange "Significant
   findings", red "Transfers blocked" (inmovilización only). Every outline on the
   map is a registry parcel; numbers that never became parcels (18–24, 29, 51,
-  52, 55) are not drawn. The colour weighs the National Registry
+  52, 55) are not drawn. Number 62 is not a lot on the site: its ground is the
+  main entrance lane and its polygon is part of the entrance (common land), as
+  the data's own note says. No record, status, card, number or any other
+  information about it anywhere on the site or in this repository. The colour weighs the National Registry
   and the Garabito municipal tax portal. Green = nothing found in the sources
   checked, nothing else. Yellow and orange group several kinds of findings; the
   specific reason for a lot is never named publicly, only in the lot report.
@@ -161,11 +164,12 @@ js/i18n.js          EN lives in the markup; ES/RU come from i18n/*.json via data
 js/site.js          reveal on scroll, FAQ accordion, active nav link, window.PRICES + [data-p] fill
 js/market.js        inline-SVG charts + tables; purchases per year shown from 2019
 i18n/es.json, i18n/ru.json   every key (JS-built strings have EN defaults inside the JS)
-data/lots_geometry_public.geojson   cadastral outlines (SIRI), 213 polygons: 212 lots + the
-                    entrance; properties {lot: string ("47", "53A", "63-64", "entrance"),
-                    kind: lot|common, source: cadastre|approx, note}. Lot 41 is `approx`
+data/lots_geometry_public.geojson   cadastral outlines (SIRI), 213 polygons: 211 lots + two
+                    entrance polygons; properties {lot: string ("47", "53A", "63-64",
+                    "entrance-main", "entrance-gate"), kind: lot|common, source: cadastre|approx,
+                    note}. Lot 41 is `approx`
                     (its polygon is the 1.6 ha unassigned area around it; use area_m2 from the data)
-data/map_public.json  212 lots; lot is a number except "53A" and "63-64" (join by String(lot));
+data/map_public.json  211 lots; lot is a number except "53A" and "63-64" (join by String(lot));
                     per lot: status (green/yellow/orange/red), status_text (EN, not used by the
                     site), checked_on, area_m2, plano, finca, relief, cover, borders_river,
                     owner_is_company, price_range_usd or price_range_note, optional origin_note,
@@ -185,13 +189,14 @@ Yellow/orange/red get a `<details>` "What this colour means" with the legend's l
 `origin_note` (53A, 63-64) is one line under the area, keyed `origin.<id>` with the data's EN
 text as fallback. A lot with `price_range_note` (17, 63-64) shows the keyed translation of
 that note instead of a range. Lot 41 (`source: approx`) has a dashed border and the line
-"Approximate outline…" under the status. The entrance (`kind: common`) is drawn neutral,
-without status, label or click, and is not counted. Every card shows `checked_on` and the
+"Approximate outline…" under the status. The entrance (`kind: common`, two polygons) is drawn
+as one neutral shape without a line between its polygons, without status, number or click, with
+the single word "Entrance / Entrada / Въезд" (`map.entrance`) from zoom 16, and is not counted. Every card shows `checked_on` and the
 freshness line directly under the status, then the for-sale line if any. Company-owned lots
 get the company line. Three quiet links: method, talk to us (request?service=call), order a
 lot report (request?service=report). Legend items with a long text are buttons that open it
 under the legend; the four counts and the "{n} lots as of {date}" title are computed from
-the data (212 = green + yellow + orange + red).
+the data (211 = green + yellow + orange + red).
 
 **Image pipeline.** Python PIL with `ImageOps.exif_transpose`, `thumbnail()` to a max box,
 JPEG quality 55–75, progressive. Wrappers use `overflow:hidden` + `object-fit:cover`.
