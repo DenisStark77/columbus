@@ -15,11 +15,10 @@
     'mk.own.extranjero': 'Foreign individuals',
     'mk.own.mixto': 'Mixed',
     'mk.own.unknown': 'Not identified',
-    'mk.st.none': 'No entries',
-    'mk.st.mortgage': 'Mortgage or tax lien',
-    'mk.st.foreclosure': 'Foreclosure proceedings',
-    'mk.st.preventive': 'Preventive note',
-    'mk.st.court': 'Transfers blocked by court',
+    'legend.green': 'No findings',
+    'legend.yellow': 'Findings',
+    'legend.orange': 'Significant findings',
+    'legend.red': 'Transfers blocked',
     'mk.tip.count': '{label}: {n} lots',
     'mk.unit.purchases': 'purchases'
   };
@@ -64,7 +63,7 @@
     });
   }
 
-  var stats = null;
+  var stats = null, pub = null;
 
   function salesChart() {
     var el = document.getElementById('chart-sales');
@@ -180,12 +179,14 @@
     var order = ['juridica', 'fisica_cr', 'extranjero', 'mixto', 'unknown'];
     hbarChart('chart-ownership', order.filter(function (k) { return c[k] != null; }).map(function (k) { return { label: t('mk.own.' + k), value: c[k] }; }), 'Registered owners by type');
   }
+  /* the four colours, counted from map_public.json like the home page; names from its legend block */
   function statusChart() {
-    if (!stats) return;
-    var c = stats.registry_status_summary;
-    /* stats key -> label key */
-    var rows = [['lots_without_any_flag', 'none'], ['lots_with_mortgage_or_tax_lien', 'mortgage'], ['lots_in_foreclosure_proceedings', 'foreclosure'], ['lots_with_fraud_prevention_note', 'preventive'], ['lots_frozen_by_court', 'court']];
-    hbarChart('chart-status', rows.filter(function (r) { return c[r[0]] != null; }).map(function (r) { return { label: t('mk.st.' + r[1]), value: c[r[0]] }; }), 'Registry entries, lots by kind');
+    if (!pub) return;
+    var c = { green: 0, yellow: 0, orange: 0, red: 0 };
+    (pub.lots || []).forEach(function (r) { if (c[r.status] != null) c[r.status]++; });
+    var lg = pub.legend || {}, l = lang();
+    var name = function (k) { var e = lg[k]; return (e && (e[l] || e.en)) || t('legend.' + k); };
+    hbarChart('chart-status', ['green', 'yellow', 'orange', 'red'].map(function (k) { return { label: name(k), value: c[k] }; }), 'Lots by the colour of the check');
   }
 
   function fillTables() {
@@ -214,8 +215,11 @@
   function renderAll() { salesChart(); priceChart(); ownershipChart(); statusChart(); fillTables(); }
 
   document.addEventListener('DOMContentLoaded', function () {
-    fetch('data/stats_public.json').then(function (r) { return r.json(); }).then(function (d) {
-      stats = d; renderAll();
+    Promise.all([
+      fetch('data/stats_public.json').then(function (r) { return r.json(); }),
+      fetch('data/map_public.json').then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      stats = res[0]; pub = res[1]; renderAll();
       document.addEventListener('langchange', renderAll);
     }).catch(function (e) { console.error('stats failed', e); });
   });
