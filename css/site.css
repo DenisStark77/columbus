@@ -98,6 +98,12 @@ section{padding:5.5rem 2rem;position:relative}
   font-size:.76rem;font-weight:500;padding:.2rem .5rem;box-shadow:0 4px 12px -4px rgba(0,0,0,.4);
 }
 .leaflet-tooltip.lot-tip::before{display:none}
+/* no browser frame around a clicked lot or the map (focus ring, tap highlight, selection):
+   the selected lot is outlined by its own border */
+.leaflet-container svg,.leaflet-container path,.leaflet-container .lot-label{
+  outline:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none
+}
+.leaflet-container:focus:not(:focus-visible){outline:none}
 .map-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:.9rem;font-size:.78rem;color:var(--muted);align-items:center}
 .legend-item{display:inline-flex;align-items:center;gap:.45rem}
 .legend-swatch{width:12px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.12)}
@@ -146,7 +152,6 @@ button.legend-item:hover,button.legend-item[aria-expanded="true"]{color:var(--fo
 .s-orange{border-left-color:var(--s-orange)}.s-orange .dot{background:var(--s-orange)}
 .s-red{border-left-color:var(--s-red)}.s-red .dot{background:var(--s-red)}
 .lot-origin{font-size:.84rem;color:#3a3a3a;margin:-.4rem 0 1rem;line-height:1.5}
-.lot-approx{font-size:.8rem;color:var(--muted);margin-top:.6rem;padding-left:.9rem;border-left:2px dashed rgba(31,58,46,.35);line-height:1.5}
 .lot-fresh{font-size:.8rem;color:var(--muted);margin:.7rem 0 0;line-height:1.5}
 .lot-meaning{margin-top:.6rem;font-size:.82rem;color:#3a3a3a}
 .lot-meaning summary{cursor:pointer;color:var(--forest);font-size:.8rem;display:inline;border-bottom:1px dotted rgba(31,58,46,.45)}
