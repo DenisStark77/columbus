@@ -15,17 +15,19 @@ made by people who live here. For buyers who have heard stories about problem
 lots and want facts; for owners who want to know what their lot is worth.
 Not a digital service, not a listings board, not the HOA.
 
-**Entry point: the map.** The home page is a clickable lot map. Every lot shows,
-without registration: registry status on a given date (traffic light), a price
-range from five comparable closed sales, area, plano number, relief, cover.
-Three tiers:
+**Entry point: the map.** The home page tells one story — rumours speak about
+the whole community, documents speak about specific lots — and the clickable lot
+map is its centrepiece. Every lot shows, without registration: the colour of the
+check on a given date (four colours plus grey), a price range from five
+comparable closed sales, area, plano number, relief, cover. Three tiers:
 1. Map — free, no registration.
 2. Registration — email, name, explicit consent to be contacted, optional
    "I own lot(s) #…". Unlocks the five comparable sales (without lot numbers)
    and the methodology.
-3. Service request — lot report (~$200), orientation call ($50), visit
-   (half day / full day), guesthouse stay, listing a lot. A request creates a
-   record and an email to Denis; he answers personally.
+3. Service request — lot report ($250 for one lot, each further lot in the same
+   order $50, at most five per order: five for $450), orientation call ($50),
+   visit (half day / full day), guesthouse stay, listing a lot. A request
+   creates a record and an email to Denis; he answers personally.
 
 **Two audiences, one door.** Newcomers and lot owners both enter through the
 map. Owners go "value my lot" → register → request a listing or a report.
@@ -44,20 +46,48 @@ Revisit a CR gateway (Onvopay / Tilopay) only when requests exceed a few per
 month. Gumroad and Cal.com are no longer on the site.
 
 **Registry data rules (hard).**
-- Per-lot status with factual wording only: green "no mortgages, claims or
-  notes in the registry"; yellow "registry entries present (mortgage, claim or
-  note) — details in the lot report"; red "transfers blocked by court order"
-  (inmovilización only); special for lots that are not separate parcels.
-  Green = absence of entries, nothing else.
-- Every lot card shows its own `checked_on` plus: "Registry data as of <date>.
-  Records may have changed. An up-to-date check of this lot is part of the paid
+- Four colours plus grey, names from the `legend` block of `map_public.json`
+  (EN/ES/RU): green "No findings", yellow "Findings", orange "Significant
+  findings", red "Transfers blocked" (inmovilización only); special (grey) for
+  lots that are not separate parcels. The colour weighs the National Registry
+  and the Garabito municipal tax portal. Green = nothing found in the sources
+  checked, nothing else. Yellow and orange group several kinds of findings; the
+  specific reason for a lot is never named publicly, only in the lot report.
+- Every lot card shows its own `checked_on` plus: "Data as of <date>. Records
+  may have changed. An up-to-date check of this lot is part of the paid
   report." Never call the map a "demo"; it is a snapshot on a date.
-- Never publish owner names, ID numbers, company names, or lot numbers inside
-  the comparable-sales list. Never use "disputed", "fraud", "stolen".
+- Never publish owner names, ID numbers, company names, debt amounts, court
+  case numbers, or lot numbers inside the comparable-sales list. Never describe
+  how the transfers of a lot with a note took place. Never use "disputed",
+  "fraud", "stolen", "suspicious", "safe", "clean" — nor "scam", except in the
+  one FAQ question that quotes a visitor (`faq.scam.q`, queue 2).
 - Company-owned lot: "registered owner is a company; a company check is part of
   the report."
 - Declared deed prices can be understated; small samples — show n next to every
   figure. "Registry check, not legal advice; hire a Costa Rican lawyer."
+- Tone: "no findings", "registry note", "court proceedings are under way",
+  "matches on key points lots carrying such a note" — never a conclusion about
+  what that means. First what is good, then what needs attention.
+
+**The lot report.** $250 for one lot, each further lot in the same order $50,
+at most five per order (five for $450); the request form takes up to five lot
+numbers. Contents: price range explained, our drawing of the boundaries,
+satellite series by year, registry history in one table, every finding with
+instructions on where to open the primary source, particulars of the lot, the
+seller's sign if there is one, what to re-check on the day of signing. No names,
+no document numbers of persons, no debt amounts, no copies of deeds. Relief in
+the report is described only as "refined by our own measurements on the
+ground"; the way it is measured is never named — not "walk", "GPS", "phone",
+"drone", "from the road" — in any language. All prices live in `window.PRICES`
+(`js/site.js`) and in `<span data-p="…">` in the markup and dictionaries.
+
+**The for-sale layer.** A lot with `for_sale.seen_on` in `map_public.json` is
+drawn bright with a dark border and a white-ring marker at an interior point;
+all other lots are muted. It is a fact of observation ("a sign stands on the
+lot, seen on <date>"), free for every such lot, independent of the colour and
+of any payment. What the sign says never enters the public file. Without any
+`for_sale` in the data the map looks as before. Local layout check:
+`http://localhost:8000/?sale=47,101` (ignored on the live site).
 
 **Disclosure ("How we earn").** Denis owns lots 47 and 123. He is paid for
 calls, visits and reports by buyers, and may be paid by sellers for listings or
@@ -102,8 +132,9 @@ nobody retries them by accident.
 ## Architecture (pages and files)
 
 ```
-index.html          map + lot card (#map-section), Who we are (#who), How it works (#how),
-                    For owners (#owners), FAQ (#faq), footer
+index.html          first screen (intro), the rumours (#story), four numbers (#counts), map +
+                    lot card (#map-section), how we check (#sources), the lot report (#report),
+                    How it works (#how), For owners (#owners), come and see (#visit), FAQ (#faq)
 how-we-count.html   methodology and its limits
 how-we-earn.html    disclosure: our lots 47 and 123, what we are paid for, role labels
 market.html         statistics from data/stats_public.json (js/market.js)
@@ -112,15 +143,19 @@ disagree.html       "disagree with the estimate" (Tally), prefilled from ?lot=N
 css/site.css        shared styles: tokens, nav, intro band, map + card, steps, owners, FAQ,
                     footer, prose pages, charts, forms
 js/map.js           Leaflet 1.9.4 + OSM tiles; joins data/lots.json (geometry, lot number)
-                    with data/map_public.json; keyed status wording; deep link #lot=N
+                    with data/map_public.json; legend names/texts from its `legend` block,
+                    the rest keyed; four counts for the home page; for-sale layer; deep link #lot=N
 js/i18n.js          EN lives in the markup; ES/RU come from i18n/*.json via data-i18n (text)
                     and data-i18n-html (markup); ?lang=xx, localStorage; fires 'langchange'
-js/site.js          reveal on scroll, FAQ accordion, active nav link
+js/site.js          reveal on scroll, FAQ accordion, active nav link, window.PRICES + [data-p] fill
 js/market.js        inline-SVG charts + tables; purchases per year shown from 2019
 i18n/es.json, i18n/ru.json   every key (JS-built strings have EN defaults inside the JS)
 data/lots.json      GeoJSON, 223 polygons, properties {lot}
-data/map_public.json  per lot: status, status_text, checked_on, area_m2, plano, relief,
-                    cover, borders_river, owner_is_company, price_range_usd; data_as_of
+data/map_public.json  per lot: status (green/yellow/orange/red/special), status_text (EN, not
+                    used by the site), checked_on, area_m2, plano, relief, cover, borders_river,
+                    owner_is_company, price_range_usd, optional for_sale {seen_on, contact?};
+                    top level: data_as_of, notes, legend {green,yellow,orange,red: en/es/ru names,
+                    text_* long texts, full_* for orange}
 data/stats_public.json, data/lots_public.json   public snapshot files
 images/             hero, day, place, house, solar, garden, kitchen (see pipeline note below)
 ```
@@ -128,12 +163,16 @@ images/             hero, day, place, house, solar, garden, kitchen (see pipelin
 Nav and footer are copied into every page — change all six files together.
 
 **Lot card rules (js/map.js).** Status key = `status` from map_public.json, with `special`
-split by lot number (18–24 → "one parcel with lot 17", 63–64 → "merged in 2007") and a
-per-lot override for 180 ("no entries on the parcel; owning company dissolved"). Lots that
-exist in the geometry but not in map_public.json (29, 51, 52, 55) show "no registry record in
-this snapshot". Lot 17 has no price range. Every card shows `checked_on` and the freshness
-line directly under the status. Company-owned lots get the company line. Three quiet links:
-method, talk to us (request?service=call), order a lot check (request?service=report).
+split by lot number (18–24 → "one parcel with lot 17", 63–64 → "merged in 2007"). No per-lot
+overrides. The status line: green = the legend's long text; yellow = name + "Details in the
+lot report"; orange = `full_*` + the same suffix; red = name. Yellow/orange/red get a
+`<details>` "What this colour means" with the legend's long text. Lots that exist in the
+geometry but not in map_public.json (29, 51, 52, 55) show "no record in this snapshot". Lot
+17 has no price range. Every card shows `checked_on` and the freshness line directly under
+the status, then the for-sale line if any. Company-owned lots get the company line. Three
+quiet links: method, talk to us (request?service=call), order a lot report
+(request?service=report). Legend items with a long text are buttons that open it under the
+legend; the four counts and the "{n} lots as of {date}" title are computed from the data.
 
 **Image pipeline.** Python PIL with `ImageOps.exif_transpose`, `thumbnail()` to a max box,
 JPEG quality 55–75, progressive. Wrappers use `overflow:hidden` + `object-fit:cover`.
@@ -160,9 +199,12 @@ Registry extracts, owner tables, internal flags, the comparable-sales dataset an
 live in a folder on Denis's Mac and are never committed (`.gitignore` guards the obvious
 names). Publishing a new snapshot = copy `map_public.json`, `stats_public.json`,
 `lots_public.json` into `data/`; `data_as_of` and per-lot `checked_on` travel with the files.
-Two known wrinkles: lot 180's wording is a frontend override until the pipeline emits a
-`status_key` field; `stats_public.json` has a key named `lots_with_fraud_prevention_note`
-(the site labels it "Preventive note") — rename it in the pipeline when convenient.
+Known wrinkles: `stats_public.json` still carries a five-category
+`registry_status_summary` (with a key named `lots_with_fraud_prevention_note`) that the site
+no longer reads — the market page counts the four colours from `map_public.json` instead; a
+newer `stats_public.json` (2026-11-28) in the handoff folder renames the price keys and
+changes the price method, and was not adopted — see Open items. `checked_on` (2026-11-24) and
+`data_as_of` (2026-11-30) differ in the current snapshot.
 
 ---
 
@@ -172,6 +214,13 @@ Two known wrinkles: lot 180's wording is a frontend override until the pipeline 
 - Git history still holds the contact names and phones removed from `data/lots.json` on
   2026-11-25; rewriting history was not done.
 - Lots 29, 51, 52, 55 are on the map but absent from the snapshot — confirm in the pipeline.
+- Data questions for the Cowork session (2026-11-30): which `stats_public.json` is current
+  (the repo's 2026-11-24 or the folder's 2026-11-28 with renamed keys and colones deeds
+  included); whether `checked_on` should move to the municipal-portal check date; `text_*`
+  for red and a `special` entry in the `legend` block, so the site stops carrying them.
+- Queue 2 (after the lawyer): "what the documents showed" section, the "scam" FAQ, the
+  seller's contact in the lot card, the new earning scheme on how-we-earn.html. Queue 3
+  (after data): relief in the report, "we update monthly", the sample report button.
 - Guesthouse price is "on request" until decided.
 - Lawyer: traffic-light wording and report disclaimers; accountant: receiving payment;
   law 8968 privacy text before Stage 1 collects emails.
@@ -190,6 +239,7 @@ Two known wrinkles: lot 180's wording is a frontend override until the pipeline 
 - Typography: Cormorant Garamond display serif paired with Inter for body. Italic + gold for emphasis words.
 - Palette tokens: `--forest`, `--forest-deep`, `--cream`, `--cream-soft`, `--clay`, `--gold`, `--gold-soft`.
 - First-person "we" voice throughout. **No names on the site.** Photos of the house and the tent at dusk are fine; no close-up faces.
+- In prose the word is "lot" ("участок" in RU); "Lot N" / "Лот N" stays only as the number label in the card. Russian texts are approved by Denis and go in verbatim; EN and ES are translations he approves.
 - No exclamation marks. No "discover/explore/unlock" sales verbs. No emojis.
 - Em dashes are the user's natural style — preserve them.
 - If a change makes the page louder or more commercial, push back. The brief is warm and considered.
@@ -203,9 +253,14 @@ Two known wrinkles: lot 180's wording is a frontend override until the pipeline 
 3. Text changes: English goes in the markup with a `data-i18n` / `data-i18n-html` key; add the
    same key to `i18n/es.json` and `i18n/ru.json`. Strings built in JS have EN defaults in
    `js/map.js` / `js/market.js` and the same keys in the dictionaries.
-4. Before pushing, grep HTML/JS/i18n for `disputed`, `fraud`, `stolen`, `demo`, phone numbers,
-   `gumroad`, `cal.com`, `whatsapp`, `mailto` — none should appear.
-5. Commit and push to `main`; GitHub Pages deploys within about a minute.
+4. Before pushing, grep HTML/JS/i18n for `disputed`, `fraud`, `stolen`, `suspicious`, `safe`,
+   `clean`, `demo`, phone numbers, `gumroad`, `cal.com`, `whatsapp`, `mailto` — none should
+   appear (the FAQ question quoting "scam" is the one allowed exception). Also grep for
+   `walk`, `GPS`, `phone`, `drone` next to relief: the measuring method is never named.
+5. `git status` and `git diff --cached --stat` before every commit: no `HANDOFF*`,
+   `*_internal*`, `*_antes_*`, mock-up images.
+6. Work on a branch; merge into `main` only on Denis's word. GitHub Pages deploys `main`
+   within about a minute.
 
 External resources: Google Fonts, Leaflet + OpenStreetMap tiles, Tally embed script.
 
