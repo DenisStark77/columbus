@@ -35,27 +35,44 @@
   <div class="container">
     <div class="prose" style="margin-bottom:3rem">
       <div class="section-eyebrow" data-i18n="rq.eyebrow">Request</div>
-      <h1 data-i18n-html="rq.title">Tell us what <em>you need.</em></h1>
-      <p class="lead" data-i18n="rq.lead">One address for everything: a lot report for up to five lots, or showing your contact on a lot you are selling. Write to us; we reply personally, usually within a few days, and agree the price and the way to pay then.</p>
+      <h1 data-i18n-html="rq.title">Checking a lot, <em>or selling one?</em></h1>
+      <p class="lead" data-i18n="rq.lead">Two things people write to us about, each with its own path below. Both end in a letter to us: we reply personally, usually within a few days, and agree the way to pay then.</p>
     </div>
 
-    <div class="form-grid">
-      <div>
-        <div class="prefill" id="prefill" aria-live="polite"></div>
-        <ul class="price-list">
-          <li><span data-i18n="rq.p6">Lot report</span><span data-i18n-html="rq.p6v">$<span data-p="report1">250</span> · each further lot +$<span data-p="reportNext">50</span> · up to five</span></li>
-          <li><span data-i18n="rq.p7">Your contact in the lot card</span><span data-i18n-html="rq.p7v">$<span data-p="contactMonth">20</span> a month</span></li>
-        </ul>
-        <p class="form-note" data-i18n="rq.note1">Prices are guides. Payment is agreed when we reply — transfer, SINPE, cash. Nothing is charged on this site.</p>
-        <p class="form-note" data-i18n="rq.note2">We write only to the address you wrote from and only about your request. Ask at any time and we delete what you sent.</p>
-        <p class="form-note"><a class="quiet-link" href="how-we-count.html" data-i18n="rq.link.count">How the estimates are made →</a></p>
-      </div>
+    <div class="paths">
+      <section class="path" id="path-report">
+        <div class="section-eyebrow" data-i18n="rq.r.eyebrow">Checking a lot</div>
+        <h2 data-i18n="rq.r.title">The lot report</h2>
+        <p data-i18n="rq.r.text">You are looking at a lot and want to know what the registry says about it before you make an offer.</p>
+        <p class="path-price" data-i18n-html="rq.r.price">$<span data-p="report1">250</span> for one lot · each further lot in the same order +$<span data-p="reportNext">50</span> · up to five</p>
+        <p><a class="quiet-link" href="index.html#report" data-i18n="rq.r.link">What is in the report →</a></p>
+        <form class="path-form" data-service="report">
+          <label for="lots-report" data-i18n="rq.r.label">Lot number or numbers</label>
+          <input id="lots-report" name="lots" type="text" inputmode="text" autocomplete="off" maxlength="40" placeholder="47, 53A">
+          <button type="submit" class="btn-quiet" data-i18n="rq.send">Write to us</button>
+        </form>
+        <p class="path-or"><span data-i18n="rq.or">or write to</span> <a class="mail-address mail-small" href="mailto:info@columbusheights.estate">info@columbusheights.estate</a></p>
+      </section>
 
-      <div class="write-box">
-        <div class="section-eyebrow" data-i18n="rq.write.eyebrow">Write to us</div>
-        <a class="mail-address" href="mailto:info@columbusheights.estate">info@columbusheights.estate</a>
-        <p class="form-note" data-i18n="rq.write.what">In the letter: the lot number or numbers and what you need — the report, your contact in the lot card, or something else. If you came from a lot card, the subject line is already filled in.</p>
-      </div>
+      <section class="path" id="path-listing">
+        <div class="section-eyebrow" data-i18n="rq.l.eyebrow">Selling a lot</div>
+        <h2 data-i18n="rq.l.title">Your contact in the lot card</h2>
+        <p data-i18n="rq.l.text">You are selling and want buyers who open your lot on the map to find you. The for-sale mark is free for every lot with a sign; the contact line is added only with the written consent of the owner.</p>
+        <p class="path-price" data-i18n-html="rq.l.price">$<span data-p="contactMonth">20</span> a month, as a guide</p>
+        <p><a class="quiet-link" href="how-we-earn.html" data-i18n="rq.l.link">How we earn →</a></p>
+        <form class="path-form" data-service="listing">
+          <label for="lot-listing" data-i18n="rq.l.label">Lot number</label>
+          <input id="lot-listing" name="lots" type="text" inputmode="text" autocomplete="off" maxlength="40" placeholder="47">
+          <button type="submit" class="btn-quiet" data-i18n="rq.send">Write to us</button>
+        </form>
+        <p class="path-or"><span data-i18n="rq.or">or write to</span> <a class="mail-address mail-small" href="mailto:info@columbusheights.estate">info@columbusheights.estate</a></p>
+      </section>
+    </div>
+
+    <div class="paths-else">
+      <p class="form-note" data-i18n-html="rq.else">Anything else — a question about the map or the method, <a href="disagree.html">a range you disagree with</a> — goes to the same address: <a class="mail-address mail-small" href="mailto:info@columbusheights.estate">info@columbusheights.estate</a>.</p>
+      <p class="form-note" data-i18n="rq.note1">Prices are guides. Payment is agreed when we reply — transfer, SINPE, cash. Nothing is charged on this site.</p>
+      <p class="form-note" data-i18n="rq.note2">We write only to the address you wrote from and only about your request. Ask at any time and we delete what you sent.</p>
     </div>
   </div>
 </main>
@@ -77,32 +94,42 @@
 <script src="js/i18n.js"></script>
 <script src="js/site.js"></script>
 <script>
-  // Prefill: show what the visitor came for and put it into the subject of the letter.
+  // Two paths. ?lot=N fills the lot fields, ?service=report|listing marks the path; the button
+  // opens a letter to the project address with the subject and the lot numbers filled in.
   (function () {
     var ADDRESS = 'info@columbusheights.estate';
-    var SERVICES = { report: 'svc.report', listing: 'svc.listing', other: 'svc.other' };
-    var EN = { 'svc.report': 'Lot report', 'svc.listing': 'Your contact in the lot card', 'svc.other': 'Something else', 'rq.prefill.lot': 'Lot {n}', 'rq.eyebrow': 'Request' };
+    var SUBJECT = { report: 'svc.report', listing: 'svc.listing' };
+    var EN = { 'svc.report': 'Lot report', 'svc.listing': 'Your contact in the lot card', 'rq.r.label': 'Lot number or numbers', 'rq.l.label': 'Lot number' };
     var q = new URLSearchParams(location.search);
-    var lot = (q.get('lot') || '').replace(/[^0-9A-Za-z-]/g, '').slice(0, 8);   /* "47", "53A", "63-64" */
+    var lot = clean(q.get('lot') || '');
     var service = q.get('service') || '';
-    if (!SERVICES[service]) service = '';
-    function t(k, vars) {
-      var s = (window.I18N && window.I18N.dict && window.I18N.dict[k]) || EN[k] || k;
-      if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); });
-      return s;
+    if (!SUBJECT[service]) service = '';
+    function clean(v) { return v.replace(/[^0-9A-Za-z,\- ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40); }
+    function t(k) { return (window.I18N && window.I18N.dict && window.I18N.dict[k]) || EN[k] || k; }
+    function mailto(svc, lots) {
+      var subject = 'Columbus Heights · ' + t(SUBJECT[svc]) + (lots ? ' · ' + lots : '');
+      var body = lots ? t(svc === 'report' ? 'rq.r.label' : 'rq.l.label') + ': ' + lots + '\n\n' : '';
+      return 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
     }
     function render() {
-      var parts = [];
-      if (lot) parts.push(t('rq.prefill.lot', { n: lot }));
-      if (service) parts.push(t(SERVICES[service]));
-      var box = document.getElementById('prefill');
-      if (box && parts.length) { box.textContent = parts.join(' · '); box.classList.add('show'); }
-      var subject = 'Columbus Heights · ' + (parts.length ? parts.join(' · ') : t('rq.eyebrow'));
-      document.querySelectorAll('a.mail-address').forEach(function (a) {
-        a.href = 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent(subject);
+      document.querySelectorAll('.path').forEach(function (p) {
+        var form = p.querySelector('.path-form'), svc = form.getAttribute('data-service');
+        p.classList.toggle('is-chosen', svc === service);
+        var a = p.querySelector('a.mail-address');
+        if (a) a.href = mailto(svc, clean(form.lots.value));
       });
     }
-    document.addEventListener('DOMContentLoaded', render);
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.path-form').forEach(function (form) {
+        if (lot) form.lots.value = lot;
+        form.addEventListener('input', render);
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          location.href = mailto(form.getAttribute('data-service'), clean(form.lots.value));
+        });
+      });
+      render();
+    });
     document.addEventListener('langchange', render);
   })();
 </script>
