@@ -42,15 +42,14 @@
     <div class="form-grid">
       <div>
         <div class="prefill" id="prefill" aria-live="polite"></div>
-        <p class="form-note" data-i18n="dg.help">What helps us most: the lot number; what you think the lot is worth and why; a sale you know of — year and price, no names needed; and an email so we can answer.</p>
+        <p class="form-note" data-i18n="dg.help">What helps us most: the lot number; what you think the lot is worth and why; a sale you know of — year and price, no names needed.</p>
         <p class="form-note" data-i18n="dg.note">The range is for a standard 5,000 m² lot, land only, from five comparable closed sales. The method page explains every step and what is left out.</p>
         <p class="form-note"><a class="quiet-link" href="how-we-count.html" data-i18n="rq.link.count">How the estimates are made →</a></p>
       </div>
 
-      <div class="tally-wrap">
-        <!-- "Disagree with the estimate" form. Hidden field "lot" is filled from this page's URL
-             (disagree.html?lot=47); it must exist as a hidden field in the Tally form. -->
-        <iframe data-tally-src="https://tally.so/embed/aQ2b8W?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="Disagree with the estimate"></iframe>
+      <div class="write-box">
+        <div class="section-eyebrow" data-i18n="rq.write.eyebrow">Write to us</div>
+        <a class="mail-address" href="mailto:info@columbusheights.estate">info@columbusheights.estate</a>
       </div>
     </div>
   </div>
@@ -73,22 +72,28 @@
 <script src="js/i18n.js"></script>
 <script src="js/site.js"></script>
 <script>
+  // Prefill: the lot from the URL goes into the box and into the subject of the letter.
   (function () {
+    var ADDRESS = 'info@columbusheights.estate';
+    var EN = { 'rq.prefill.lot': 'Lot {n}', 'dg.subject': 'About an estimate' };
     var q = new URLSearchParams(location.search);
-    var lot = (q.get('lot') || '').replace(/\D/g, '').slice(0, 3);
-    var frame = document.querySelector('iframe[data-tally-src]');
-    if (frame && lot) frame.setAttribute('data-tally-src', frame.getAttribute('data-tally-src') + '&lot=' + encodeURIComponent(lot));
+    var lot = (q.get('lot') || '').replace(/[^0-9A-Za-z-]/g, '').slice(0, 8);   /* "47", "53A", "63-64" */
+    function t(k, vars) {
+      var s = (window.I18N && window.I18N.dict && window.I18N.dict[k]) || EN[k] || k;
+      if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); });
+      return s;
+    }
     function render() {
       var box = document.getElementById('prefill');
-      if (!box || !lot) return;
-      var s = (window.I18N && window.I18N.dict && window.I18N.dict['rq.prefill.lot']) || 'Lot {n}';
-      box.textContent = s.split('{n}').join(lot);
-      box.classList.add('show');
+      if (box && lot) { box.textContent = t('rq.prefill.lot', { n: lot }); box.classList.add('show'); }
+      var subject = 'Columbus Heights · ' + (lot ? t('rq.prefill.lot', { n: lot }) + ' · ' : '') + t('dg.subject');
+      document.querySelectorAll('a.mail-address').forEach(function (a) {
+        a.href = 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent(subject);
+      });
     }
     document.addEventListener('DOMContentLoaded', render);
     document.addEventListener('langchange', render);
   })();
 </script>
-<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
 </body>
 </html>

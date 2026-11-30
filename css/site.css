@@ -345,17 +345,20 @@ footer .fine{font-size:.74rem;color:rgba(255,255,255,.5);margin-top:.6rem}
 .stat > span{font-size:.76rem;color:var(--muted);line-height:1.4;display:block}
 @media (max-width:700px){.stat-row{grid-template-columns:1fr}}
 
-/* Forms (Tally) */
+/* Request pages: one address instead of a form */
 .form-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:3rem;align-items:start}
-.tally-wrap{background:#fff;border:1px solid var(--line);border-radius:3px;padding:2rem 2rem 1rem}
-.tally-wrap iframe{width:100%;border:0;background:transparent;display:block}
+.write-box{background:#fff;border:1px solid var(--line);border-radius:3px;padding:2rem}
+.write-box .section-eyebrow{margin-bottom:.9rem}
+.mail-address{display:inline-block;font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;color:var(--forest-deep);border-bottom:1px solid var(--gold);word-break:break-all;transition:color .2s}
+.mail-address:hover{color:var(--gold)}
+.write-box .form-note{margin-top:1.4rem}
 .price-list{list-style:none;margin:1.5rem 0;border-top:1px solid var(--line)}
 .price-list li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.93rem}
 .price-list span:last-child{color:var(--muted);text-align:right}
 .form-note{font-size:.86rem;color:var(--muted);margin-top:1.2rem;line-height:1.6}
 .prefill{font-size:.86rem;color:var(--forest);background:var(--cream);padding:.7rem 1rem;border-radius:2px;margin-bottom:1.2rem;display:none}
 .prefill.show{display:block}
-@media (max-width:900px){.form-grid{grid-template-columns:1fr;gap:2rem}.tally-wrap{padding:1.4rem 1.2rem .6rem}}
+@media (max-width:900px){.form-grid{grid-template-columns:1fr;gap:2rem}.write-box{padding:1.4rem 1.2rem}}
 
 /* Chart tooltip (js/market.js) */
 .chart{position:relative}
