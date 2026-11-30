@@ -36,7 +36,6 @@
     'card.price.none': 'No price range calculated for this lot.',
     'origin.53A': 'Registered in 2024 as a separate parcel split from lot 53.',
     'origin.63-64': 'One registry parcel since 2007, formed by merging the former lots 63 and 64.',
-    'card.approx': 'Approximate outline: the cadastral map has no separate outline for this lot.',
     'card.relief': 'Relief',
     'card.cover': 'Cover',
     'card.river': 'River',
@@ -96,7 +95,7 @@
     });
   }
 
-  var map, layers = {}, info = {}, approx = {}, legendData = {}, dataAsOf = '', selected = null, legendOpen = null,
+  var map, layers = {}, info = {}, legendData = {}, dataAsOf = '', selected = null, legendOpen = null,
       labelGroup, saleGroup, saleMarks = [], anySale = false, cardEl, legendEl;
 
   /* ---- status and legend wording ---- */
@@ -131,19 +130,18 @@
   function isForSale(lot) { var r = info[lot]; return !!(r && r.for_sale && r.for_sale.seen_on); }
 
   /* lot 41 has no outline of its own in the cadastre: dashed border on every state */
-  function dash(lot) { return approx[lot] ? '5 4' : null; }
   function baseStyle(feature) {
     var lot = feature.properties.lot;
     var key = statusKey(info[lot]);
     var fill = fillFor(key);
-    if (anySale && isForSale(lot)) return { fillColor: fill, fillOpacity: .9, color: SALE_INK, weight: 1.5, opacity: 1, dashArray: dash(lot) };
+    if (anySale && isForSale(lot)) return { fillColor: fill, fillOpacity: .9, color: SALE_INK, weight: 1.5, opacity: 1 };
     var muted = anySale && MUTE;
     /* the two red lots are tiny at the overview zoom: denser fill so they read as red, not pink */
     var op = key === 'red' ? (muted ? .65 : .8) : (muted ? .45 : .55);
-    return { fillColor: fill, fillOpacity: op, color: '#ffffff', weight: 1.2, opacity: .9, dashArray: dash(lot) };
+    return { fillColor: fill, fillOpacity: op, color: '#ffffff', weight: 1.2, opacity: .9 };
   }
-  function hoverStyle(lot) { return { weight: 2.2, fillOpacity: isForSale(lot) ? .95 : (anySale && MUTE ? .6 : .7), dashArray: dash(lot) }; }
-  function selectedStyle(lot) { return { weight: 3, color: '#1f3a2e', fillOpacity: isForSale(lot) ? .92 : .78, dashArray: dash(lot) }; }
+  function hoverStyle(lot) { return { weight: 2.2, fillOpacity: isForSale(lot) ? .95 : (anySale && MUTE ? .6 : .7) }; }
+  function selectedStyle(lot) { return { weight: 3, color: '#1f3a2e', fillOpacity: isForSale(lot) ? .92 : .78 }; }
   /* the entrance: common land of the community, no status, not clickable */
   /* common land (the entrance): one neutral fill, no stroke, so that no line runs between its polygons */
   function commonStyle() { return { fillColor: NEUTRAL, fillOpacity: .5, stroke: false }; }
@@ -243,7 +241,6 @@
       var lt = legendText(key);
       if (lt) h += '<details class="lot-meaning"><summary>' + esc(t('card.meaning')) + '</summary><p>' + esc(lt) + '</p></details>';
     }
-    if (approx[lot]) h += '<p class="lot-approx">' + esc(t('card.approx')) + '</p>';
     if (isForSale(lot)) {
       h += '<p class="lot-sale"><span class="legend-mark"></span><span>' + esc(t('card.sale', { date: fmtDate(rec.for_sale.seen_on) })) + '</span></p>';
       /* a contact appears only when the seller asked for it and paid; hidden once listed_until has passed */
@@ -432,7 +429,7 @@
       dataAsOf = pub.data_as_of || '';
       legendData = pub.legend || {};
       (pub.lots || []).forEach(function (rec) { info[String(rec.lot)] = rec; });
-      geo.features.forEach(function (f) { f.properties.lot = String(f.properties.lot); if (f.properties.source === 'approx') approx[f.properties.lot] = true; });
+      geo.features.forEach(function (f) { f.properties.lot = String(f.properties.lot); });
       var lotsGeo = { type: 'FeatureCollection', features: geo.features.filter(function (f) { return f.properties.kind !== 'common'; }) };
       var commonGeo = { type: 'FeatureCollection', features: geo.features.filter(function (f) { return f.properties.kind === 'common'; }) };
 
