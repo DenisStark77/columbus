@@ -12,8 +12,8 @@
   --line:rgba(31,58,46,.15);
   /* registry status colours */
   --s-green:#4c8a5f;
-  --s-yellow:#d9a441;
-  --s-yellow-ink:#a9772a;  /* the same hue, dark enough for large text on cream */
+  --s-yellow:#e8d44a;
+  --s-yellow-ink:#7f6e0f;  /* the same hue, dark enough for large text on cream */
   --s-orange:#dd7622;
   --s-red:#c1272d;
   --s-nodata:#d6d2c9;   /* neutral: common land, default borders */

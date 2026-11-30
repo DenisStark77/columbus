@@ -5,7 +5,7 @@
    Nothing is copied from the per-lot status_text strings. */
 (function () {
   var CENTER = [9.57969, -84.53876];
-  var COLORS = { green: '#4c8a5f', yellow: '#d9a441', orange: '#dd7622', red: '#c1272d' };
+  var COLORS = { green: '#4c8a5f', yellow: '#e8d44a', orange: '#dd7622', red: '#c1272d' };
   var NEUTRAL = '#d6d2c9';   /* common land (the entrance) and a lot without a record */
   var LOCALES = { en: 'en-GB', es: 'es-CR', ru: 'ru-RU' };
   var SALE_INK = '#142821';
