@@ -215,7 +215,7 @@
     var s = t('origin.' + lot);
     return s === 'origin.' + lot ? rec.origin_note : s;
   }
-  function lotLink(lot, service) { return 'request.html?lot=' + encodeURIComponent(lot) + '&service=' + service; }
+  function lotLink(lot, service) { return 'request.html?lot=' + encodeURIComponent(lot) + (service ? '&service=' + service : ''); }
 
   function renderCard(lot) {
     var rec = info[lot];
@@ -231,7 +231,7 @@
 
     if (!rec) {
       /* an outline without a record in the snapshot: should not happen, say so quietly */
-      h += '<div class="lot-links"><a href="' + lotLink(lot, 'call') + '">' + esc(t('card.link.talk')) + '</a></div>';
+      h += '<div class="lot-links"><a href="' + lotLink(lot, '') + '">' + esc(t('card.link.talk')) + '</a></div>';
       cardEl.innerHTML = h; return;
     }
 
@@ -275,7 +275,7 @@
 
     h += '<div class="lot-links">';
     h += '<a href="how-we-count.html">' + esc(t('card.link.method')) + '</a>';
-    h += '<a href="' + lotLink(lot, 'call') + '">' + esc(t('card.link.talk')) + '</a>';
+    h += '<a href="' + lotLink(lot, '') + '">' + esc(t('card.link.talk')) + '</a>';
     h += '<a href="' + lotLink(lot, 'report') + '">' + esc(t('card.link.report')) + '</a>';
     h += '</div>';
     cardEl.innerHTML = h;
