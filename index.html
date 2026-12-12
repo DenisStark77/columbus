@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>Columbus Heights, Jacó · Every lot checked, on a map · Costa Rica</title>
+<meta name="description" content="Columbus Heights, 211 lots in Quebrada Amarilla near Jaco and Playa Hermosa, Garabito, Costa Rica: every lot on a map with the colour of the check on a given date, a price estimate from comparable purchases, area and relief, and a lot report on request. Made by the people who live here." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#1f3a2e" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="canonical" href="https://columbusheights.estate/" />
+<link rel="alternate" hreflang="en" href="https://columbusheights.estate/" />
+<link rel="alternate" hreflang="es" href="https://columbusheights.estate/es/" />
+<link rel="alternate" hreflang="ru" href="https://columbusheights.estate/ru/" />
+<link rel="alternate" hreflang="x-default" href="https://columbusheights.estate/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Columbus Heights" />
+<meta property="og:url" content="https://columbusheights.estate/" />
+<meta property="og:title" content="Columbus Heights · Every lot checked, on a map" />
+<meta property="og:description" content="All 211 lots at Columbus Heights, Costa Rica: the colour of the check on a given date, a price estimate from comparable purchases, area and relief. Made by residents, not the HOA." />
+<meta property="og:image" content="https://columbusheights.estate/images/hero.jpg" />
+<meta property="og:image:alt" content="Aerial view of the road through green fields at Columbus Heights, misty mountains in the distance" />
+<meta property="og:image:width" content="1024" />
+<meta property="og:image:height" content="768" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Columbus Heights · Every lot checked, on a map" />
+<meta name="twitter:description" content="All 211 lots at Columbus Heights, Costa Rica: the colour of the check on a given date, a price estimate from comparable purchases, area and relief." />
+<meta name="twitter:image" content="https://columbusheights.estate/images/hero.jpg" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Columbus Heights",
+  "url": "https://columbusheights.estate/",
+  "description": "Independent map and check of every lot at Columbus Heights, Quebrada Amarilla, Jacó, Costa Rica. Made by residents; not affiliated with the HOA.",
+  "inLanguage": ["en", "es", "ru"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="/css/site.css">
+<!-- visit statistics: Umami Cloud, no cookies; only on the live domain; hashes and queries are not part of the page
+     address, lot opens and clicks are sent as events from js/site.js and js/map.js (decision of 2026-12-11) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="64af9bcf-8093-4eb7-905b-50c2507794bb" data-domains="columbusheights.estate" data-exclude-hash="true"></script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="brand">Columbus <span>·</span> Heights</a>
+  <div class="nav-links">
+    <a href="index.html#map" data-i18n="nav.map">Map</a>
+    <a href="market.html" data-i18n="nav.market">Market</a>
+    <a href="how-we-count.html" data-i18n="nav.method">How we count</a>
+    <a href="how-we-earn.html" data-i18n="foot.earn">Where we stand</a>
+  </div>
+  <div class="lang" aria-label="Language">
+    <button type="button" data-lang="en">EN</button><span>·</span>
+    <button type="button" data-lang="es">ES</button><span>·</span>
+    <button type="button" data-lang="ru">RU</button>
+  </div>
+</nav>
+
+<!-- 1. First screen -->
+<header class="intro">
+  <div class="intro-inner">
+    <div class="intro-text">
+      <div class="eyebrow" data-i18n="intro.eyebrow">Quebrada Amarilla · Jacó · Costa Rica</div>
+      <h1 data-i18n-html="intro.title">Buying a lot at Columbus Heights <em>with your eyes open</em></h1>
+      <p class="intro-place" data-i18n-html="intro.place">Columbus Heights is a community of <span data-count="total">211</span> lots in Quebrada Amarilla, ten minutes from Playa Hermosa and fifteen from Jacó, Garabito, Costa Rica.</p>
+      <p data-i18n-html="intro.lead">We have lived here for six years and bought two lots we are happy with. For every lot in the community we gathered and read the deeds from the registry, the boundaries and areas from the cadastre, the municipal tax debts, thirteen years of satellite images and the relief. We want to share it with you, so that your purchase goes well too.</p>
+      <div class="intro-actions">
+        <a class="btn-quiet" href="#map-section" data-i18n="intro.cta.map">See the map</a>
+        <a class="btn-quiet" href="#report" data-i18n="intro.cta.report">What is in the lot report</a>
+      </div>
+    </div>
+    <div class="intro-photo">
+      <img src="/images/hero.jpg" alt="The road into the community between the fields and the forest at sunrise" loading="eager" fetchpriority="high" width="1024" height="768">
+    </div>
+  </div>
+</header>
+
+<!-- 2. The rumours -->
+<section class="story" id="story">
+  <div class="container story-inner reveal">
+    <div class="section-eyebrow" data-i18n="story.eyebrow">The rumours</div>
+    <h2 class="section-title" data-i18n-html="story.title">You have probably heard <em>different things</em> about Columbus Heights</h2>
+    <p data-i18n="story.p1">So have we. Large lots, a good road, prices below the neighbours', and alongside that, talk that not everything about the lots here is as it should be. Before our first purchase we did not guess. We went to the registry.</p>
+    <p data-i18n="story.p2">It turned out that the rumours speak about the whole community, while the documents speak about specific lots. For most of them we found nothing that would stand in the way of a sale. For some we found the ordinary things of real estate, such as a mortgage. And there are lots that deserve a careful look before you buy.</p>
+    <p data-i18n="story.p3">This site shows which lot belongs to which group.</p>
+  </div>
+</section>
+
+<!-- 3. Four numbers, counted from data/map_public.json in the browser -->
+<section class="counts" id="counts">
+  <div class="container reveal">
+    <h2 class="section-title" id="counts-title"></h2>
+    <div class="count-grid">
+      <div class="count c-green"><b data-count="green"></b><span data-i18n="counts.green">No findings</span></div>
+      <div class="count c-yellow"><b data-count="yellow"></b><span data-i18n="counts.yellow">Findings: a mortgage or taxes unpaid in recent years</span></div>
+      <div class="count c-orange"><b data-count="orange"></b><span data-i18n="counts.orange">Significant findings: extra check needed</span></div>
+      <div class="count c-red"><b data-count="red"></b><span data-i18n="counts.red">Transfers blocked</span></div>
+    </div>
+    <p class="counts-note" data-i18n="counts.note">Green does not mean "no risk". It means that in the five sources we checked we found nothing. It does not replace the usual check by a lawyer before a sale.</p>
+    <p class="counts-link"><a class="quiet-link" href="market.html" data-i18n="counts.market">What lots cost →</a></p>
+  </div>
+</section>
+
+<!-- 4. The map -->
+<section class="map-section" id="map-section">
+  <div class="container">
+    <div class="map-header">
+      <div class="section-eyebrow" data-i18n="map.eyebrow">The map</div>
+      <h2 class="section-title" data-i18n-html="map.title">Find <em>your lot</em></h2>
+      <p class="section-lead" data-i18n="map.lead">Click a lot to see its area, relief, a price estimate from comparable purchases and the check colour. What exactly lies behind the colour is shown in the lot report. Compare the estimate with the asking price before you name yours.</p>
+    </div>
+    <div class="map-grid">
+      <div id="map" role="application" aria-label="Map of Columbus Heights lots"></div>
+      <div class="map-legend" id="map-legend"></div>
+      <div class="legend-text" id="legend-text" hidden></div>
+      <p class="map-note"><span id="map-asof" class="map-asof"></span> <span data-i18n="map.note">Registry entries and debts change: repeat the check before a sale.</span></p>
+      <aside class="lot-card" id="lot-card" aria-live="polite">
+        <div class="lot-empty">
+          <h3 data-i18n="card.empty.title">Choose a lot on the map</h3>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 5. What the documents showed (queue 2) -->
+
+<!-- 6. How we check -->
+<section class="sources" id="sources">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow" data-i18n="src.eyebrow">How we check</div>
+      <h2 class="section-title" data-i18n-html="src.title">Five sources <em>for every lot</em></h2>
+    </div>
+    <table class="table reveal">
+      <thead><tr><th data-i18n="src.th1">Source</th><th data-i18n="src.th2">What we take</th><th data-i18n="src.th3">Coverage</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="src.r1a">National Registry</td><td data-i18n="src.r1b">Owner (a person or a company), transfers, mortgages, notes</td><td data-i18n="src.r1c">211 lots</td></tr>
+        <tr><td data-i18n="src.r2a">Cadastre</td><td data-i18n="src.r2b">Boundaries and area from the registered survey plan</td><td data-i18n="src.r2c">210 lots</td></tr>
+        <tr><td data-i18n="src.r3a">Garabito municipal portal</td><td data-i18n="src.r3b">Whether taxes are unpaid, and since what year</td><td data-i18n="src.r3c">211 lots</td></tr>
+        <tr><td data-i18n="src.r4a">Satellite images</td><td data-i18n="src.r4b">How the lot and the river bed changed over the years</td><td data-i18n="src.r4c">whole community</td></tr>
+        <tr><td data-i18n="src.r5a">Elevation model</td><td data-i18n="src.r5b">Relief type: flat, slope, hilltop, low ground between hills</td><td data-i18n="src.r5c">whole community</td></tr>
+      </tbody>
+    </table>
+    <div class="unknown reveal">
+      <h3 data-i18n="src.unk.title">What we do not know</h3>
+      <p data-i18n="src.unk.p1">We see only what is written in open sources. Agreements that were never recorded anywhere are invisible to us.</p>
+      <p data-i18n="src.unk.p2">The municipal portal answers the same way when there is no debt and when it does not know the owner's ID document. So "no debt found" is not the same as "no debt".</p>
+      <p data-i18n="src.unk.p3">The relief on the free map is computed from a satellite elevation model with a 30-metre step. It is a rough estimate. A detailed height map is a separate option with a visit to the lot.</p>
+      <p data-i18n="src.unk.p4">The price estimate is built from the prices the parties themselves declared in the deeds. It covers land only, without buildings.</p>
+      <a class="quiet-link" href="how-we-count.html" data-i18n="src.link">The method in detail →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. The lot report -->
+<section class="report" id="report">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow" data-i18n="rep.eyebrow">The lot report</div>
+      <h2 class="section-title" data-i18n-html="rep.title">Everything about the lot <em>before you name a price</em></h2>
+    </div>
+    <div class="report-grid">
+    <table class="table two reveal">
+      <thead><tr><th data-i18n="rep.th1">Section</th><th data-i18n="rep.th2">What is inside</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="rep.r1a">Price</td><td data-i18n="rep.r1b">The five comparable purchases behind the estimate: year, relief, cover, distance to the lot, deed price</td></tr>
+        <tr><td data-i18n="rep.r2a">Boundaries</td><td data-i18n="rep.r2b">Our drawing of the lot: side lengths, area, access, the river bed and the spot suitable for building</td></tr>
+        <tr><td data-i18n="rep.r3a">Relief</td><td data-i18n="rep.r3b">Relief type from a satellite elevation model (level, slope, hilltop, low ground) and what it means for building</td></tr>
+        <tr><td data-i18n="rep.r4a">How the lot changed</td><td data-i18n="rep.r4b">A series of satellite images by year: clearing, buildings, the river</td></tr>
+        <tr><td data-i18n="rep.r5a">Registry history</td><td data-i18n="rep.r5b">Transfers, mortgages and notes in one table, with dates</td></tr>
+        <tr><td data-i18n="rep.r5ta">Municipal taxes</td><td data-i18n="rep.r5tb">Whether municipal taxes on the lot are unpaid at the Garabito municipality and since what year, as of the day we checked</td></tr>
+        <tr><td data-i18n="rep.r6a">Findings</td><td data-i18n="rep.r6b">What exactly was found on the lot, with instructions for each finding: where to open the primary source and what to look at in it</td></tr>
+        <tr><td data-i18n="rep.r7a">Particulars of the lot</td><td data-i18n="rep.r7b">What we noticed on the lot and what it will most likely mean for building: a slope without terraces, a river bed that has shifted</td></tr>
+        <tr><td data-i18n="rep.r8a">Who is selling</td><td data-i18n="rep.r8b">If the lot is for sale by a sign or a public listing: a photo of the sign or a link to the listing, and the seller's or agent's contact shown there</td></tr>
+        <tr><td data-i18n="rep.r9a">Before the deal</td><td data-i18n="rep.r9b">What to re-check on the day of signing and what questions to ask the lawyer and the seller</td></tr>
+        <tr><td data-i18n="rep.r3oa">Visit to the lot (option)</td><td data-i18n-html="rep.r3ob">Height map from our measurements on the ground, a cross-section and 6–8 photographs marked on the plan. Separate option, $<span data-p="onsite">250</span> per lot</td></tr>
+      </tbody>
+    </table>
+    <!-- The sample report: the pages of a made-up lot's report (images/sample/<lang>/page-NN.jpg, rendered from the
+         PDFs in samples/ by tools/sample_pages.py), flipped left and right; data-pages = their count per language. -->
+    <div class="sample reveal" id="sample" data-pages="11" data-src="/images/sample/{lang}/page-{n}.jpg">
+      <div class="sample-strip" id="sample-strip" tabindex="0" aria-label="Pages of the sample report"></div>
+      <div class="sample-nav">
+        <button type="button" class="sample-btn" data-dir="-1" aria-label="Previous page">←</button>
+        <span class="sample-count" id="sample-count" aria-live="polite"></span>
+        <button type="button" class="sample-btn" data-dir="1" aria-label="Next page">→</button>
+      </div>
+    </div>
+    </div>
+    <div class="report-foot reveal">
+      <div class="report-actions">
+        <a class="btn-wa" data-wa="report" href="https://wa.me/50663042667" data-i18n="wa.btn">Order a report for $250</a>
+        <!-- the sample report as a PDF in the page's language (samples/); js/site.js switches the href with the language -->
+        <a class="btn-quiet" href="/samples/Lot-255-sample-report.pdf" target="_blank" rel="noopener" data-pdf-en="/samples/Lot-255-sample-report.pdf" data-pdf-ru="/samples/Lot-255-obrazec-otcheta-RU.pdf" data-pdf-es="/samples/Lote-255-informe-muestra-ES.pdf" data-i18n="rep.cta.sample">Sample report (PDF)</a>
+        <p class="order-terms" data-i18n-html="wa.terms">By contacting us you agree to <a href="terms.html">the terms</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 9. Questions -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-head reveal">
+      <div class="section-eyebrow" data-i18n="faq.eyebrow">Before you write</div>
+      <h2 class="section-title" data-i18n-html="faq.title">Common <em>questions.</em></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.scam.q">Is it true that Columbus Heights is a scam?</h3>
+        <div class="faq-a" data-i18n="faq.scam.a">We do not think so, and the documents do not show it. They show something else: most lots have no findings, while for some lots court proceedings are under way that a buyer needs to know about in advance. How those proceedings end is for the court to decide. Our job is that you can see which group the lot you are offered belongs to.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.orange.q">Is it better not to buy an orange lot?</h3>
+        <div class="faq-a" data-i18n="faq.orange.a">We do not give that kind of advice. Orange means there are circumstances to be understood before the deal. The report says which ones and where to look at the primary source. The decision stays with you and your lawyer.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.names.q">Why are there no owners' names on the site?</h3>
+        <div class="faq-a" data-i18n="faq.names.a">Because a buyer does not need them for the first decision, and the people who live here do not need publicity. The data on a lot is open in the registry, and in the report we show how to find it yourself.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.data.q">Where does the data come from, and how fresh is it?</h3>
+        <div class="faq-a" data-i18n="faq.data.a">From the National Registry, the cadastre and the Garabito municipal portal. The date of the check is shown in the card of every lot. We update the data once a month.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.sell.q">Are you agents, or the HOA?</h3>
+        <div class="faq-a" data-i18n="faq.sell.a">Neither. We are residents; the site is not affiliated with the Columbus Heights HOA and we do not speak for the community. We get nothing from the sale of a lot: we are paid for the report only, by whoever orders it, a buyer, an owner, an agent, a lawyer. Nobody pays us for the mark on the map or for a contact; the colour follows one rule for all lots. Our family owns two lots in the community; both are green on the map.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.contact.q">How do I reach a seller?</h3>
+        <div class="faq-a" data-i18n="faq.contact.a">If a lot is in a public listing, the card links to that listing. Phone numbers from signs on the lots are in the lot report. If an owner told us about the sale privately, we pass the contact on only with the owner's consent.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.time.q">How long does a report take?</h3>
+        <div class="faq-a" data-i18n="faq.time.a">Three days from payment, in English, Spanish or Russian. We agree the payment in the reply: transfer, SINPE, cash. You can write to us in any of the three languages.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.q4">Where do the prices come from?</h3>
+        <div class="faq-a" data-i18n="faq.a4">From the declared prices in the deeds of five comparable closed sales, brought to the 2024–2026 level and to a standard 5,000 m² lot. Declared prices can understate what was paid; the samples are small. The method page spells out every step and every limit.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.q7">What about electricity?</h3>
+        <div class="faq-a" data-i18n="faq.a7">The community has had no grid electricity since late 2024; houses here run on solar, and it works. An agreement with ICE has been reached and paid, and works are under way as of November 2026 — but the connection is not there yet, and we will not write that it is until it is.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.q8">What about schools?</h3>
+        <div class="faq-a" data-i18n="faq.a8">Three options at increasing distances. The public school in Quebrada Amarilla is a three-minute drive, Spanish only — a real immersion path for children open to it. Playa Hermosa, seven minutes away, has several schools including bilingual options. For an English-first or international curriculum, Journey School in Jacó is an IB school with all grade levels. Several families also homeschool.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.q9">Healthcare — what is nearby?</h3>
+        <div class="faq-a" data-i18n="faq.a9">Jacó is about fifteen minutes from the gate — hospitals, dentists, and a handful of alternative-health practitioners. The basics and the not-so-basics are both within easy reach.</div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i18n="faq.q10">How is the internet? Can we work remotely?</h3>
+        <div class="faq-a" data-i18n="faq.a10">Starlink works exceptionally well here. We run video calls, design work and full remote-work setups on it without issue. Cell coverage is solid as a backup. Several neighbours work remotely full-time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="brand">Columbus · Heights</span>
+  <p class="hoa" data-i18n="foot.hoa">Not affiliated with the Columbus Heights HOA</p>
+  <p class="foot-contact"><a data-wa="contact" href="https://wa.me/50663042667" data-i18n="wa.contact.btn">Contact us on WhatsApp</a> · <a data-mail="contact" href="mailto:info@columbusheights.estate">info@columbusheights.estate</a></p>
+  <div class="foot-links">
+    <a href="index.html#map" data-i18n="nav.map">Map</a>
+    <a href="market.html" data-i18n="nav.market">Market</a>
+    <a href="how-we-count.html" data-i18n="nav.method">How we count</a>
+    <a href="how-we-earn.html" data-i18n="foot.earn">Where we stand</a>
+    <a href="terms.html" data-i18n="foot.terms">Terms</a>
+  </div>
+  <div class="fine"><span data-i18n="foot.legal">Registry check, not legal advice</span> · © 2026 · columbusheights.estate</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/map.js"></script>
+</body>
+</html>

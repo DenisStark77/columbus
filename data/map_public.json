@@ -1,0 +1,4178 @@
+{
+ "data_as_of": "2026-11-30",
+ "source": "Registro Nacional de Costa Rica, public registry extracts",
+ "notes": [
+  "Status is a snapshot on checked_on; registry entries may have changed since.",
+  "Green means only that the sources checked (registry and the municipal tax portal) show no findings; it says nothing about how often the lot changed hands. The municipal portal does not distinguish \"no debt\" from \"document not on file\".",
+  "Price estimate = our estimate, not an asking or sale price. Based on five comparable purchases: declared prices indexed to the 2024-2026 level and normalised to a standard 5000 m2 lot. Land only; buildings are not valued.",
+  "Relief (SRTM 30 m) and cover (satellite image, date unknown) are automatic estimates.",
+  "owner_is_company: registered owner is a company; a company check is part of the paid report.",
+  "Yellow (Findings) and orange (Significant findings) group several kinds of findings; the specific reason is given only in the lot report.",
+  "Lot numbers that never became separate registry parcels (18-24, 29, 51, 52, 55) are not listed. Lot 17 is one 5.7 ha parcel. \"63-64\" is one parcel formed in 2007 from former lots 63 and 64; \"53A\" was split from lot 53 in 2024. These two ids are strings, all other lot ids are numbers.",
+  "price_estimate_note is present where no price estimate is given.",
+  "Lot 62 is not listed: on the ground it is the main entrance lane of the settlement, not a lot. It is drawn as common land together with the registered entrance parcel.",
+  "for_sale: source=sign means a for-sale sign was seen on the lot on seen_on; source=listing means a public listing was seen online on seen_on. It is an observation, not a check of the lot.",
+  "owner_type: the registered owner as a category, the same five as on the market page: juridica (a company), fisica_cr (Costa Rican individual), extranjero (foreign individual), mixto (several owners of different types), unknown (not identified). Never a name."
+ ],
+ "lots": [
+  {
+   "lot": 1,
+   "area_m2": 5566.15,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 43000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 2,
+   "area_m2": 5052.99,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 3,
+   "area_m2": 5353.01,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 4,
+   "area_m2": 5014.21,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 5,
+   "area_m2": 5052.06,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 6,
+   "area_m2": 5054.39,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 7,
+   "area_m2": 5072.76,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 8,
+   "area_m2": 5049.17,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 9,
+   "area_m2": 5051.94,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 10,
+   "area_m2": 5041.99,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 43000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 11,
+   "area_m2": 5030.48,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 43000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 12,
+   "area_m2": 5063.23,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 43000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 13,
+   "area_m2": 5016.6,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 40500,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 14,
+   "area_m2": 5006.56,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 40500,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 15,
+   "area_m2": 5219.39,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 16,
+   "area_m2": 5001.16,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 40500,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 17,
+   "area_m2": 56983.83,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_note": "Not estimated: the comparable-sales method is built for standard lots of about 5,000 m2 and does not apply to this parcel."
+  },
+  {
+   "lot": 25,
+   "area_m2": 5129.87,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 57500,
+    "median": 65000,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 26,
+   "area_m2": 5165.7,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 27,
+   "area_m2": 8717.58,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 28,
+   "area_m2": 6563.86,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "open field",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 53000,
+    "median": 58000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 30,
+   "area_m2": 5787.71,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 31,
+   "area_m2": 5006.26,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 32,
+   "area_m2": 5159.75,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "listing",
+    "listing_url": "https://www.century21puravida.com/listing/1026963_columbus-heights-lot-32/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 33,
+   "area_m2": 5098.88,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "open field",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 53000,
+    "median": 59500,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 34,
+   "area_m2": 5062.17,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 35,
+   "area_m2": 5077.19,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 41500,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 36,
+   "area_m2": 5218.24,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 41500,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 37,
+   "area_m2": 5045.42,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 41500,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 38,
+   "area_m2": 5096.13,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 39,
+   "area_m2": 5258.78,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 40,
+   "area_m2": 5822.2,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 41500,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 41,
+   "area_m2": 9361.83,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 42,
+   "area_m2": 5516.63,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": true,
+   "for_sale": {
+    "seen_on": "2026-11-24",
+    "source": "listing",
+    "listing_url": "https://mypropertiescr.com/propiedades/hermoso-lote-en-venta-columbus-heights-quebrada-amarilla/"
+   },
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 43500,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 43,
+   "area_m2": 5639.44,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 62000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 44,
+   "area_m2": 5856.84,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 63500,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 45,
+   "area_m2": 7225.96,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 58000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 46,
+   "area_m2": 7759.14,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 47,
+   "area_m2": 5608.63,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "hilltop",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 38500,
+    "median": 57000,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 48,
+   "area_m2": 5399.03,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "hilltop",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 57000,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 49,
+   "area_m2": 5228.14,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 59000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 50,
+   "area_m2": 5117.95,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 53,
+   "area_m2": 8520.45,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "open field",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 59000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": "53A",
+   "area_m2": 5009.0,
+   "checked_on": "2026-11-30",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "unknown",
+   "relief": "",
+   "cover": "",
+   "borders_river": true,
+   "registered_since": 2024,
+   "origin_note": "Registered in 2024 as a separate parcel split from lot 53.",
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign"
+   },
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 65000,
+    "comparables": 5,
+    "match": "nearest"
+   }
+  },
+  {
+   "lot": 54,
+   "area_m2": 5029.63,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": true,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign",
+    "listing_url": "https://www.century21puravida.com/listing/668758_columbus-heights-lot-54/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 59000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 56,
+   "area_m2": 5112.29,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 57500,
+    "median": 65000,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 57,
+   "area_m2": 5197.24,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "hilltop",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 38500,
+    "median": 57500,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 58,
+   "area_m2": 5047.34,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 59,
+   "area_m2": 5011.53,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": true,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "listing",
+    "listing_url": "https://www.century21puravida.com/listing/867640_columbus-heights-lot-59/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 59000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 60,
+   "area_m2": 4178.5,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": true,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 61,
+   "area_m2": 3199.9,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 57500,
+    "median": 65000,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": "63-64",
+   "area_m2": 11355.14,
+   "checked_on": "2026-11-30",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "",
+   "cover": "",
+   "borders_river": false,
+   "origin_note": "One registry parcel since 2007, formed by merging the former lots 63 and 64.",
+   "price_estimate_note": "Not estimated: the comparable-sales method is built for standard lots of about 5,000 m2 and does not apply to this parcel."
+  },
+  {
+   "lot": 65,
+   "area_m2": 4492.78,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "listing",
+    "listing_url": "https://www.century21puravida.com/listing/1270551_columbus-heights-lot-65/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 66,
+   "area_m2": 5184.0,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "listing",
+    "listing_url": "https://www.century21puravida.com/listing/1270562_columbus-heights-lot-66/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 67,
+   "area_m2": 6702.81,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "listing",
+    "listing_url": "https://www.century21puravida.com/listing/1270570_columbus-heights-lot-67/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 68,
+   "area_m2": 5030.1,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 69,
+   "area_m2": 5058.4,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 70,
+   "area_m2": 5053.89,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 71,
+   "area_m2": 5082.5,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 72,
+   "area_m2": 5084.11,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 59000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 73,
+   "area_m2": 5042.84,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 74,
+   "area_m2": 5074.11,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 59000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 75,
+   "area_m2": 5039.71,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 41500,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 76,
+   "area_m2": 5028.24,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "low ground between hills",
+   "cover": "",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 57500,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 77,
+   "area_m2": 5043.36,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 78,
+   "area_m2": 5037.25,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 59000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 79,
+   "area_m2": 5044.15,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 80,
+   "area_m2": 5089.69,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 81,
+   "area_m2": 5081.38,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "forest",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "listing",
+    "listing_url": "https://www.century21puravida.com/listing/1191061_columbus-heights-lot-81/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 40000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 82,
+   "area_m2": 5069.68,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 83,
+   "area_m2": 5968.59,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 59500,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 84,
+   "area_m2": 6634.7,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 85,
+   "area_m2": 7376.33,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 57000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 86,
+   "area_m2": 6138.51,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 57000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 87,
+   "area_m2": 5390.21,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 88,
+   "area_m2": 5149.83,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 89,
+   "area_m2": 5075.67,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 30500,
+    "median": 62000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 90,
+   "area_m2": 5115.82,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 43000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 91,
+   "area_m2": 5099.4,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 56500,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 92,
+   "area_m2": 5119.16,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 62000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 93,
+   "area_m2": 5155.11,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 94,
+   "area_m2": 5206.43,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 95,
+   "area_m2": 5164.04,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 43000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 96,
+   "area_m2": 5153.72,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 97,
+   "area_m2": 5242.31,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 98,
+   "area_m2": 9124.96,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-11-24",
+    "source": "listing",
+    "listing_url": "https://remax-ocr.com/properties/prime-corner-lot-for-sale-in-columbus-heights-9124-m%C2%B2-flat-land-perfect-for-development/"
+   },
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 99,
+   "area_m2": 9171.04,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 100,
+   "area_m2": 5033.09,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "mixto",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 101,
+   "area_m2": 5055.89,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 102,
+   "area_m2": 5034.92,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 104,
+   "area_m2": 5128.12,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 106,
+   "area_m2": 5069.6,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 107,
+   "area_m2": 5509.11,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 108,
+   "area_m2": 5070.83,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 109,
+   "area_m2": 5137.35,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 40500,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 110,
+   "area_m2": 5093.15,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign"
+   },
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 111,
+   "area_m2": 5236.94,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign"
+   },
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 41000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 112,
+   "area_m2": 5282.3,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 53000,
+    "median": 59500,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 113,
+   "area_m2": 5133.44,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 114,
+   "area_m2": 5147.27,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 115,
+   "area_m2": 5126.64,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 116,
+   "area_m2": 5075.48,
+   "checked_on": "2026-11-24",
+   "status": "red",
+   "status_text": "Transfers blocked by court order",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 117,
+   "area_m2": 5095.62,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38500,
+    "median": 55500,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 118,
+   "area_m2": 5091.32,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign"
+   },
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 119,
+   "area_m2": 5089.65,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 62000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 120,
+   "area_m2": 5016.18,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 62000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 121,
+   "area_m2": 5025.27,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 57500,
+    "median": 65000,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 122,
+   "area_m2": 5008.51,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 57500,
+    "median": 65000,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 123,
+   "area_m2": 5096.76,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38500,
+    "median": 55500,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 124,
+   "area_m2": 5352.9,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 125,
+   "area_m2": 5044.57,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign"
+   },
+   "price_estimate_usd": {
+    "min": 57500,
+    "median": 65000,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 126,
+   "area_m2": 5051.01,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 127,
+   "area_m2": 5083.46,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 128,
+   "area_m2": 5125.52,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 129,
+   "area_m2": 5376.58,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign"
+   },
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 130,
+   "area_m2": 5717.0,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 33500,
+    "median": 41500,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 131,
+   "area_m2": 5473.86,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 59000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 132,
+   "area_m2": 5018.37,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 133,
+   "area_m2": 5109.43,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 134,
+   "area_m2": 5022.37,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 135,
+   "area_m2": 5054.39,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 40000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 136,
+   "area_m2": 5056.4,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 137,
+   "area_m2": 5057.82,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 138,
+   "area_m2": 5098.8,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign"
+   },
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57500,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 139,
+   "area_m2": 5325.77,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 140,
+   "area_m2": 5082.87,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 141,
+   "area_m2": 5084.13,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 59000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 142,
+   "area_m2": 5092.6,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 40000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 143,
+   "area_m2": 5099.69,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-11-24",
+    "source": "listing",
+    "listing_url": "https://mypropertiescr.com/propiedades/lote-en-venta-columbus-heights-143/"
+   },
+   "price_estimate_usd": {
+    "min": 40000,
+    "median": 57000,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 144,
+   "area_m2": 5071.5,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 40000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 145,
+   "area_m2": 5041.67,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "mixto",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 57000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 146,
+   "area_m2": 5136.62,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 147,
+   "area_m2": 5078.07,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 59500,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 148,
+   "area_m2": 5071.99,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 149,
+   "area_m2": 5080.05,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 150,
+   "area_m2": 5129.18,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 40000,
+    "median": 57000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 151,
+   "area_m2": 5058.7,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 152,
+   "area_m2": 5017.61,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 153,
+   "area_m2": 5051.23,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 30500,
+    "median": 62000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 154,
+   "area_m2": 5026.5,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 155,
+   "area_m2": 5127.17,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 41500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 156,
+   "area_m2": 5033.32,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 157,
+   "area_m2": 5060.3,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 158,
+   "area_m2": 5063.3,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 43000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 159,
+   "area_m2": 5008.45,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 160,
+   "area_m2": 5060.3,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 161,
+   "area_m2": 5060.3,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 162,
+   "area_m2": 5060.3,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 163,
+   "area_m2": 5314.53,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 53500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 164,
+   "area_m2": 5021.83,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign",
+    "listing_url": "https://mypropertiescr.com/propiedades/%f0%9f%8c%8a-lote-en-venta-con-vista-al-mar-y-montanas-columbus-heights-jaco-puntarenas/"
+   },
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 165,
+   "area_m2": 5083.05,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 166,
+   "area_m2": 5033.98,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 167,
+   "area_m2": 5035.14,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign"
+   },
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 41500,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 168,
+   "area_m2": 5035.14,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 43000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 169,
+   "area_m2": 5065.67,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 43000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 170,
+   "area_m2": 5050.18,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 41500,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 171,
+   "area_m2": 5048.38,
+   "checked_on": "2026-11-24",
+   "status": "red",
+   "status_text": "Transfers blocked by court order",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 172,
+   "area_m2": 5009.01,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign"
+   },
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 173,
+   "area_m2": 5032.21,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 30500,
+    "median": 41000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 174,
+   "area_m2": 5056.92,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 41000,
+    "max": 67000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 175,
+   "area_m2": 5034.3,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "listing",
+    "listing_url": "https://www.century21puravida.com/listing/783465_columbus-heights-lot-175/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 62000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 176,
+   "area_m2": 5054.08,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 62000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 177,
+   "area_m2": 5051.23,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 178,
+   "area_m2": 5332.39,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "mixto",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 179,
+   "area_m2": 5859.79,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 180,
+   "area_m2": 5365.03,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "flat",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 41500,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 181,
+   "area_m2": 6280.96,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "mixto",
+   "relief": "flat",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 41500,
+    "max": 61000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 182,
+   "area_m2": 5065.62,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "flat",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 37000,
+    "median": 50000,
+    "max": 73500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 183,
+   "area_m2": 5076.54,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 184,
+   "area_m2": 5083.02,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 62000,
+    "max": 77000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 185,
+   "area_m2": 5153.93,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 57500,
+    "median": 65000,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 186,
+   "area_m2": 5031.73,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 187,
+   "area_m2": 5016.41,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 63500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 188,
+   "area_m2": 5342.83,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "slope",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 53000,
+    "median": 58000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 189,
+   "area_m2": 5072.98,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 62500,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 190,
+   "area_m2": 5126.27,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 191,
+   "area_m2": 5069.26,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 192,
+   "area_m2": 5070.35,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 193,
+   "area_m2": 5074.74,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 194,
+   "area_m2": 5084.91,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 195,
+   "area_m2": 5062.74,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign"
+   },
+   "price_estimate_usd": {
+    "min": 40000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 196,
+   "area_m2": 5102.1,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "hilltop",
+   "cover": "forest",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "listing",
+    "listing_url": "https://www.century21puravida.com/listing/535799_columbus-heights-lot-196/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 40000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 197,
+   "area_m2": 5053.33,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 59000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 198,
+   "area_m2": 5133.42,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57500,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 199,
+   "area_m2": 5048.3,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 59000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 200,
+   "area_m2": 5083.51,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 201,
+   "area_m2": 5052.37,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "mixto",
+   "relief": "hilltop",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 40000,
+    "median": 57000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 202,
+   "area_m2": 5075.75,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "slope",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 203,
+   "area_m2": 5065.03,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "open field",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "listing",
+    "listing_url": "https://www.century21puravida.com/listing/1027038_columbus-heights-lot-203/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 40000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 204,
+   "area_m2": 5051.51,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 58000,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 205,
+   "area_m2": 5051.51,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 206,
+   "area_m2": 5060.05,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 62500,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 207,
+   "area_m2": 5127.99,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 53000,
+    "median": 59500,
+    "max": 65500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 208,
+   "area_m2": 5034.15,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 53000,
+    "median": 58000,
+    "max": 65500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 209,
+   "area_m2": 5017.95,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 53000,
+    "median": 59500,
+    "max": 65500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 210,
+   "area_m2": 5036.55,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 39500,
+    "max": 59000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 211,
+   "area_m2": 6231.77,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38500,
+    "median": 57000,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 212,
+   "area_m2": 5703.73,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "mixto",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-11-24",
+    "source": "listing",
+    "listing_url": "https://mypropertiescr.com/propiedades/hermoso-lote-en-venta-columbus-heights-212/"
+   },
+   "price_estimate_usd": {
+    "min": 38500,
+    "median": 57000,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 213,
+   "area_m2": 5049.1,
+   "checked_on": "2026-11-24",
+   "status": "orange",
+   "status_text": "Significant findings: extra check needed. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 214,
+   "area_m2": 5054.27,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 57500,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 215,
+   "area_m2": 5033.19,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "sign",
+    "listing_url": "https://mypropertiescr.com/propiedades/lote-en-venta-playa-hermosa-costa-rica-215/"
+   },
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 216,
+   "area_m2": 5040.68,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "fisica_cr",
+   "relief": "hilltop",
+   "cover": "open field",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 217,
+   "area_m2": 5037.68,
+   "checked_on": "2026-11-24",
+   "status": "yellow",
+   "status_text": "Findings. Details in the lot report",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 57000,
+    "max": 64500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 218,
+   "area_m2": 5038.92,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "low ground between hills",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 35000,
+    "median": 57000,
+    "max": 79000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 219,
+   "area_m2": 5060.97,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 49000,
+    "median": 74000,
+    "max": 74500,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 220,
+   "area_m2": 5040.92,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 56500,
+    "median": 59500,
+    "max": 68500,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 221,
+   "area_m2": 5063.02,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "for_sale": {
+    "seen_on": "2026-12-02",
+    "source": "listing",
+    "listing_url": "https://www.century21puravida.com/listing/741036_columbus-heights-lot-221/agent_42189-jerry-stone_local/"
+   },
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 59000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 222,
+   "area_m2": 5727.17,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 39500,
+    "median": 59000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 223,
+   "area_m2": 5058.66,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "slope",
+   "cover": "forest",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38000,
+    "median": 59000,
+    "max": 80000,
+    "comparables": 5,
+    "match": "relief+cover"
+   }
+  },
+  {
+   "lot": 224,
+   "area_m2": 5688.3,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": true,
+   "owner_type": "juridica",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38500,
+    "median": 55500,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  },
+  {
+   "lot": 225,
+   "area_m2": 5146.78,
+   "checked_on": "2026-11-24",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
+   "owner_is_company": false,
+   "owner_type": "extranjero",
+   "relief": "hilltop",
+   "cover": "mixed",
+   "borders_river": false,
+   "price_estimate_usd": {
+    "min": 38500,
+    "median": 57000,
+    "max": 74000,
+    "comparables": 5,
+    "match": "relief"
+   }
+  }
+ ],
+ "legend": {
+  "green": {
+   "en": "No findings",
+   "ru": "Замечаний не найдено",
+   "es": "Sin observaciones",
+   "text_en": "No findings in the sources checked",
+   "text_ru": "В проверенных источниках замечаний не найдено",
+   "text_es": "Sin observaciones en las fuentes consultadas"
+  },
+  "yellow": {
+   "en": "Findings",
+   "ru": "Есть замечания",
+   "es": "Con observaciones",
+   "text_ru": "По участку найдена ипотека и (или) долг по муниципальным налогам за последние годы, или русло реки заняло примерно 20–40% его площади. Что именно, показано в отчёте по участку.",
+   "text_en": "A mortgage and/or municipal taxes unpaid for recent years were found for this lot, or the river bed has taken roughly 20–40% of its area. The lot report shows which.",
+   "text_es": "En este lote se encontró una hipoteca y/o impuestos municipales pendientes de años recientes, o el cauce del río ha ocupado aproximadamente entre el 20% y el 40% de su área. El informe del lote indica cuál."
+  },
+  "red": {
+   "en": "Transfers blocked",
+   "ru": "Сделки заблокированы",
+   "es": "Traspasos bloqueados"
+  },
+  "orange": {
+   "en": "Significant findings",
+   "ru": "Существенные замечания",
+   "es": "Observaciones importantes",
+   "full_en": "Significant findings: extra check needed",
+   "full_ru": "Существенные замечания: нужна дополнительная проверка",
+   "full_es": "Observaciones importantes: requiere verificación adicional",
+   "text_ru": "По участку найдено одно или несколько обстоятельств: отметка реестра, связанная с судебным разбирательством; иск или взыскание; история перехода прав, которая по ключевым признакам совпадает с участками, на которых стоит такая отметка; долг по муниципальным налогам старше трёх лет; русло реки заняло более примерно 40% площади участка, или участок лежит за рекой. Что именно найдено, показано в отчёте по участку.",
+   "text_en": "One or more of the following was found for this lot: a registry note linked to court proceedings; a lawsuit or foreclosure; a transfer history that matches, on key points, lots carrying such a note; municipal taxes unpaid for more than three years; the river bed has taken more than about 40% of the lot's area, or the lot lies beyond the river. The lot report shows which applies.",
+   "text_es": "En este lote se encontró una o varias de estas circunstancias: una anotación del Registro vinculada a un proceso judicial; una demanda o ejecución; un historial de traspasos que coincide, en puntos clave, con lotes que tienen esa anotación; impuestos municipales pendientes de más de tres años; el cauce del río ha ocupado más de aproximadamente el 40% del área del lote, o el lote queda al otro lado del río. El informe del lote indica cuál aplica."
+  }
+ }
+}

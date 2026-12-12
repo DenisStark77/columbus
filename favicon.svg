@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Columbus Heights: a lot outline on the map, in the site's own colours (forest, status green, cream, gold) -->
+  <rect width="64" height="64" rx="14" fill="#1f3a2e"/>
+  <polygon points="14,17 47,10 56,38 34,56 9,44" fill="#4c8a5f" stroke="#f5efe4" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="34" cy="34" r="6.5" fill="#c89c5b"/>
+</svg>

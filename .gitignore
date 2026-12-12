@@ -1,0 +1,17 @@
+node_modules/
+
+# Never commit internal registry data or the handoff notes
+HANDOFF*.md
+*_internal*.json
+_CONFIDENCIAL*
+.env
+.env.*
+.dev.vars
+.claude/settings.local.json
+*_antes_*
+prodaetsya_*.png
+.claude/
+CLAUDE.md
+
+# Internal folder of the handoff (never committed)
+_INTERNO*

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>What lots cost at Columbus Heights · Jacó, Costa Rica</title>
+<meta name="description" content="What lots in Columbus Heights cost: asking prices in public listings against prices declared in deeds, purchases per year, who owns the lots, and why our estimate rests on deeds." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#1f3a2e" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="canonical" href="https://columbusheights.estate/market.html" />
+<link rel="alternate" hreflang="en" href="https://columbusheights.estate/market.html" />
+<link rel="alternate" hreflang="es" href="https://columbusheights.estate/es/market.html" />
+<link rel="alternate" hreflang="ru" href="https://columbusheights.estate/ru/market.html" />
+<link rel="alternate" hreflang="x-default" href="https://columbusheights.estate/market.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Columbus Heights" />
+<meta property="og:url" content="https://columbusheights.estate/market.html" />
+<meta property="og:title" content="What lots cost · Columbus Heights" />
+<meta property="og:description" content="Asking prices against deed prices, purchases per year, ownership — for the 211 lots of Columbus Heights." />
+<meta property="og:image" content="https://columbusheights.estate/images/hero.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<!-- visit statistics: Umami Cloud, no cookies; only on the live domain; hashes and queries are not part of the page
+     address, lot opens and clicks are sent as events from js/site.js and js/map.js (decision of 2026-12-11) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="64af9bcf-8093-4eb7-905b-50c2507794bb" data-domains="columbusheights.estate" data-exclude-hash="true"></script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="brand">Columbus <span>·</span> Heights</a>
+  <div class="nav-links">
+    <a href="index.html#map" data-i18n="nav.map">Map</a>
+    <a href="market.html" data-i18n="nav.market">Market</a>
+    <a href="how-we-count.html" data-i18n="nav.method">How we count</a>
+    <a href="how-we-earn.html" data-i18n="foot.earn">Where we stand</a>
+  </div>
+  <div class="lang" aria-label="Language">
+    <button type="button" data-lang="en">EN</button><span>·</span>
+    <button type="button" data-lang="es">ES</button><span>·</span>
+    <button type="button" data-lang="ru">RU</button>
+  </div>
+</nav>
+
+<main class="page">
+  <article class="prose">
+    <div class="section-eyebrow" data-i18n="mk.eyebrow">Market</div>
+    <h1 data-i18n="mk.title">What lots in Columbus Heights cost</h1>
+    <p class="lead" data-i18n="mk.lead">There are two sources of price: for-sale listings and deeds in the National Registry. They disagree. Below is what each shows and why we base our estimate on deeds. First, a few facts about the community itself.</p>
+
+    <h2 data-i18n="mk.h1">1. The community in numbers</h2>
+    <p data-i18n="mk.p1" data-vars>{lots} lots, {area} ha. A typical lot is about 5,000 m²: {band} of {lots} are between 5,000 and 6,000 m².</p>
+    <div class="stat-row">
+      <div class="stat"><b id="v-fincas">211</b><span data-i18n="mk.s1">lots on the map (numbered up to 225)</span></div>
+      <div class="stat"><b><span id="v-area">117.3</span> ha</b><span data-i18n="mk.s2">total area</span></div>
+      <div class="stat"><b><span id="v-median-lot">5,076</span> m²</b><span data-i18n="mk.s3">median lot; most lots are 5,000–6,000 m²</span></div>
+    </div>
+    <div class="chart" id="chart-status"></div>
+    <p class="chart-caption" data-i18n="mk.c1">Lots by the colour of the check on the snapshot date, the same count as on the map. Which lots these are is on the map, lot by lot; what stands behind a colour is in the lot report.</p>
+
+    <h2 data-i18n="mk.h2">2. Who owns the lots</h2>
+    <p data-i18n="mk.p2">120 lots are registered to companies, 61 to individuals with a Costa Rican ID, 23 to foreigners, 6 to several owners of different types. 53 lots are still registered to the same company as in 2006.</p>
+    <div class="chart" id="chart-ownership"></div>
+    <p class="chart-caption" data-i18n="mk.c2">Number of lots by type of registered owner. "Mixed" means several owners of different types on one lot.</p>
+
+    <h2 data-i18n="mk.h3">3. Purchases per year</h2>
+    <p data-i18n="mk.p3" data-vars>The most purchases were in 2019: 77. Since then there have been fewer: 25 in 2024, 10 in 2025, 4 in 2026 (as of {as_of}). Since November 2024 the community has been off the power grid; an agreement with ICE is paid and works are under way. Whether this is linked to the number of purchases cannot be told from the data.</p>
+    <div class="chart" id="chart-sales"></div>
+    <p class="chart-caption" data-i18n="mk.c3">Purchases (sale deeds) registered per year. The shaded period is the time without grid electricity. Hover a bar for the exact count and the number of other transfers (inheritance, donation, company changes).</p>
+    <table>
+      <thead><tr><th data-i18n="mk.t.year">Year</th><th class="num" data-i18n="mk.t.purchases">Purchases</th><th class="num" data-i18n="mk.t.other">Other transfers</th></tr></thead>
+      <tbody id="table-sales"></tbody>
+    </table>
+
+    <h2 data-i18n="mk.h4">4. What sellers are asking now</h2>
+    <p data-i18n="mk.p4" data-vars>We found 18 public listings by three agencies (as of {asking.seen_on}). Half ask less than $85,000, half more; the range is $70,000 to $137,000. Under $80,000: 7 listings; $80,000–99,000: 9; $100,000 and up: 2. Per square metre: $10 to $27, middle $16. The median also includes 4 prices owners told us themselves. We do not publish individual listing prices; the listing links are in the lot cards on the map.</p>
+    <div class="chart" id="chart-asking"></div>
+    <p class="chart-caption" data-i18n="mk.c4">Public listings by asking-price band.</p>
+
+    <h2 data-i18n="mk.h5">5. What buyers paid according to deeds</h2>
+    <p data-i18n="mk.p5">In a purchase deed the parties state a price. It goes into the registry and is open to everyone. For 2024–2026 we found 23 purchases with a deed price of $20,000 or more. The middle is $58,000; the highest is $80,000.</p>
+    <div class="chart" id="chart-prices"></div>
+    <p class="chart-caption" data-i18n="mk.c5">Median deed price per year (dot) and the full spread from the lowest to the highest purchase (line), purchases of $20,000 or more. The number of purchases is under each year.</p>
+    <table>
+      <thead><tr><th data-i18n="mk.t.year">Year</th><th class="num">n</th><th class="num" data-i18n="mk.t.median">Median</th><th class="num" data-i18n="mk.t.min">Lowest</th><th class="num" data-i18n="mk.t.max">Highest</th></tr></thead>
+      <tbody id="table-prices"></tbody>
+    </table>
+
+    <h2 data-i18n="mk.h6">6. The gap: about one and a half times</h2>
+    <p data-i18n="mk.p6a">The middle asking price ($85,000) is about 1.5 times the middle deed price for 2024–2026 ($58,000). 16 of 18 listings are above the upper end of our price estimate for that lot.</p>
+    <p data-i18n="mk.p6b">The data cannot tell why. Presumably, the asking price is what the seller hopes for, and the deed price is what was agreed after negotiation. Presumably, too, some deed amounts are lower than what was actually paid.</p>
+    <p data-i18n="mk.p6c">Who is selling: 9 of 18 have owned their lot since 2006; 7 bought it in 2019–2025.</p>
+
+    <h2 data-i18n="mk.h7">7. Can deed prices be trusted?</h2>
+    <p data-i18n="mk.p7a">Not always. So we look at how they have changed.</p>
+    <p data-i18n="mk.p7b">In 2019 most purchases were recorded at a nominal amount: close to the lot's assessed value and the same for different lots. Such deeds tell nothing about a lot's price.</p>
+    <p data-i18n="mk.p7c">Each year there were fewer of them:</p>
+    <div class="chart" id="chart-share"></div>
+    <p class="chart-caption" data-i18n="mk.c7">Share of purchases with a deed price of $20,000 or more among purchases whose price could be established, by year of registration.</p>
+    <table>
+      <thead><tr><th data-i18n="mk.t.year">Year</th><th class="num" data-i18n="mk.t.purchases">Purchases</th><th class="num" data-i18n="mk.t.from20k">$20,000 or more</th><th class="num" data-i18n="mk.t.share">Share*</th></tr></thead>
+      <tbody id="table-share"></tbody>
+    </table>
+    <p class="small" data-i18n="mk.p7note">*Share among purchases whose price could be established. 2025 and 2026: fewer than 10 purchases a year; 2026 is a partial year.</p>
+    <p data-i18n="mk.p7d">Our conclusion: since 2023 most deeds show amounts that say something about a lot's price. That is why our price estimate on the map uses only purchases of $20,000 or more. Why the parties stopped stating the minimum amount, we do not know.</p>
+
+    <section class="mk-summary" aria-labelledby="mk-sum-h">
+      <h2 id="mk-sum-h" data-i18n="mk.sum.h">In short</h2>
+      <div class="stat-row">
+        <div class="stat"><b data-vars>{price0} → {price1}</b><span data-i18n="mk.sum.s1" data-vars>median deed price, {y_price0} → {y_price1} (n = {n_price0} and {n_price1})</span></div>
+        <div class="stat"><b data-vars>{sales0} → {sales1}</b><span data-i18n="mk.sum.s2" data-vars>purchases a year, {y_sales0} → {y_sales1}{partial}</span></div>
+        <div class="stat"><b data-vars>{share0} → {share1}</b><span data-i18n="mk.sum.s3" data-vars>purchases with a deed price of $20,000 or more, {y_share0} → {y_share1}</span></div>
+        <div class="stat"><b data-vars>× {ratio}</b><span data-i18n="mk.sum.s4" data-vars>asking prices against deed prices, 2024–2026 (n = {n_ask} and {n_deed})</span></div>
+      </div>
+      <p data-i18n="mk.sum.p1" data-vars>Deed prices are rising: the median went from {price0} in {y_price0} to {price1} in {y_price1} (n = {n_price0} and {n_price1}), with a dip in 2025, the year without grid electricity (five purchases, median $40,000). There are fewer purchases every year, {sales0} in {y_sales0} against {sales1} in {y_sales1}{partial}, and ever more deeds state a price rather than a nominal amount: {share0} in {y_share0}, {share1} in {y_share1}. Sellers ask about {ratio} times the deal price in the deeds.</p>
+      <p data-i18n="mk.sum.p2">For a buyer: the asking price is where the conversation starts; the price estimate on the map and the deeds in the lot report are the reference. A deed amount may be lower than what was paid; your lawyer can tell you what that means for your purchase.</p>
+      <p class="mk-back"><a class="quiet-link" href="index.html#map" data-i18n="link.map">Find your lot on the map →</a></p>
+      <p class="small"><span data-i18n="mk.sum.fine" data-vars>Listings found on {asking.seen_on} · deeds as of {as_of} · registry check, not legal or financial advice</span></p>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <span class="brand">Columbus · Heights</span>
+  <p class="hoa" data-i18n="foot.hoa">Not affiliated with the Columbus Heights HOA</p>
+  <p class="foot-contact"><a data-wa="contact" href="https://wa.me/50663042667" data-i18n="wa.contact.btn">Contact us on WhatsApp</a> · <a data-mail="contact" href="mailto:info@columbusheights.estate">info@columbusheights.estate</a></p>
+  <div class="foot-links">
+    <a href="index.html#map" data-i18n="nav.map">Map</a>
+    <a href="market.html" data-i18n="nav.market">Market</a>
+    <a href="how-we-count.html" data-i18n="nav.method">How we count</a>
+    <a href="how-we-earn.html" data-i18n="foot.earn">Where we stand</a>
+    <a href="terms.html" data-i18n="foot.terms">Terms</a>
+  </div>
+  <div class="fine"><span data-i18n="foot.legal">Registry check, not legal advice</span> · © 2026 · columbusheights.estate</div>
+</footer>
+
+<script src="/js/i18n.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/market.js"></script>
+</body>
+</html>

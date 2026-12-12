@@ -1,0 +1,109 @@
+{
+ "as_of": "2026-12-02",
+ "declared_share": {
+  "criterion": "All purchases (compraventa) registered in the year, 2019-2026, including earlier purchases of lots that were resold later. 'From USD 20,000' = declared price of USD 20,000 or more, in USD or in colones converted to USD at an approximate yearly average rate. A purchase with unknown price is counted below USD 20,000 only if a later purchase of the same lot was declared below USD 20,000. Share = from_20k / (from_20k + below_20k). Donations, dación en pago, auctions and liquidations are not counted.",
+  "rows": [
+   {
+    "year": 2019,
+    "purchases": 77,
+    "from_20k": 2,
+    "below_20k": 64,
+    "unknown": 11,
+    "share_from_20k": 0.03
+   },
+   {
+    "year": 2020,
+    "purchases": 42,
+    "from_20k": 5,
+    "below_20k": 32,
+    "unknown": 5,
+    "share_from_20k": 0.135
+   },
+   {
+    "year": 2021,
+    "purchases": 40,
+    "from_20k": 8,
+    "below_20k": 30,
+    "unknown": 2,
+    "share_from_20k": 0.211
+   },
+   {
+    "year": 2022,
+    "purchases": 24,
+    "from_20k": 8,
+    "below_20k": 16,
+    "unknown": 0,
+    "share_from_20k": 0.333
+   },
+   {
+    "year": 2023,
+    "purchases": 38,
+    "from_20k": 18,
+    "below_20k": 18,
+    "unknown": 2,
+    "share_from_20k": 0.5
+   },
+   {
+    "year": 2024,
+    "purchases": 25,
+    "from_20k": 17,
+    "below_20k": 7,
+    "unknown": 1,
+    "share_from_20k": 0.708
+   },
+   {
+    "year": 2025,
+    "purchases": 10,
+    "from_20k": 6,
+    "below_20k": 4,
+    "unknown": 0,
+    "share_from_20k": 0.6
+   },
+   {
+    "year": 2026,
+    "purchases": 4,
+    "from_20k": 3,
+    "below_20k": 1,
+    "unknown": 0,
+    "share_from_20k": 0.75
+   }
+  ]
+ },
+ "asking": {
+  "seen_on": "2026-12-02",
+  "n": 18,
+  "min_usd": 70000,
+  "median_usd": 85000,
+  "max_usd": 137000,
+  "source": "18 public listings of three agencies. The median also includes 4 asking prices told to us by owners; they are used in the median only. No per-lot prices are published.",
+  "declared_median_2024_2026_usd": 58000,
+  "declared_n": 23,
+  "declared_max_2024_usd": 80000,
+  "declared_max_2026_usd": 73000,
+  "ratio": 1.5,
+  "n_public_listings": 18,
+  "q1_usd": 75000,
+  "q3_usd": 95000,
+  "bands": {
+   "under_80k": 7,
+   "80k_to_99k": 9,
+   "from_100k": 2
+  },
+  "per_m2_usd": {
+   "min": 10,
+   "median": 16,
+   "max": 27
+  },
+  "by_status": {
+   "green": 12,
+   "yellow": 4,
+   "orange": 2
+  },
+  "n_told_by_owners_in_median_only": 4,
+  "median_n": 22,
+  "owner_since_2006": 9,
+  "bought_2019_2025": 7,
+  "above_our_range_max": 16,
+  "ratio_to_our_median": 1.5
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "links": [
+    {"code": "tg", "to": "/ru/", "source": "telegram", "medium": "profile", "image": "/images/og/all-ru.jpg",
+     "note": "Telegram channel description"},
+    {"code": "li", "to": "/", "source": "linkedin", "medium": "profile", "image": "/images/og/all-en.jpg",
+     "note": "LinkedIn profile, Featured"},
+    {"code": "m1", "to": "/ru/", "source": "messenger", "medium": "message", "image": "/images/og/all-ru.jpg",
+     "note": "RU card test 2026-12: plate, 'Всё, что нужно знать'"},
+    {"code": "m2", "to": "/ru/", "source": "messenger", "medium": "message", "image": "/images/og/map.jpg",
+     "note": "RU card test 2026-12: the plain map, no photo, no headline"},
+    {"code": "m3", "to": "/ru/", "source": "messenger", "medium": "message", "image": "/images/og/burn-ru.jpg",
+     "note": "RU card test 2026-12: plate, 'Как не обжечься'"},
+    {"code": "m4", "to": "/ru/", "source": "messenger", "medium": "message", "image": "/images/og/rumours-ru.jpg",
+     "note": "RU card test 2026-12: plate, 'Слухи ... документы'"}
+  ]
+}
