@@ -24,6 +24,11 @@ Fields of a link:
 The campaign is the code itself. Links are never deleted once posted: a stub without a line here
 is left in place and reported.
 
+Every link is written twice, as go/<code>.html and go/<code>/index.html (2026-12-13). GitHub Pages serves the
+first at the bare address /go/<code> with 200; with the folder alone the bare address answered with a 301 to
+/go/<code>/, and WhatsApp does not follow that redirect for its preview (no picture, the domain as title). The
+folder stays for addresses written with the slash.
+
     python3 tools/golinks.py           # writes go/<code>/index.html for every link
     python3 tools/golinks.py --list    # the links and where they lead
 """
@@ -136,14 +141,15 @@ def build(link):
     path, _, frag = link['to'].partition('#')
     dest = path + ('&' if '?' in path else '?') + urlencode(utm) + ('#' + frag if frag else '')
     e = lambda s: html.escape(s, quote=True)
-    page = PAGE.format(lang=lang, title=e(title), desc=e(desc), self=f'{SITE}/go/{code}/', image=SITE + image,
+    page = PAGE.format(lang=lang, title=e(title), desc=e(desc), self=f'{SITE}/go/{code}', image=SITE + image,
                        w=w, h=h, alt=e(alt), locale=LOCALE[lang], dest=e(dest),
                        dest_js=json.dumps(dest).replace('</', '<\\/'))
-    out = ROOT / 'go' / code / 'index.html'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    changed = not out.exists() or out.read_text(encoding='utf-8') != page
-    if changed:
-        out.write_text(page, encoding='utf-8')
+    changed = False
+    for out in (ROOT / 'go' / f'{code}.html', ROOT / 'go' / code / 'index.html'):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if not out.exists() or out.read_text(encoding='utf-8') != page:
+            out.write_text(page, encoding='utf-8')
+            changed = True
     return code, dest, changed
 
 
@@ -160,7 +166,8 @@ def main():
     for l in links:
         code, dest, changed = build(l)
         print(f'golinks: /go/{code} -> {dest}' + ('' if changed else '  (unchanged)'))
-    orphans = sorted(p.name for p in (ROOT / 'go').iterdir() if p.is_dir() and p.name not in codes)
+    orphans = sorted(p.name for p in (ROOT / 'go').iterdir()
+                     if (p.is_dir() and p.name not in codes) or (p.suffix == '.html' and p.stem not in codes))
     if orphans:
         print('golinks: left in place, not in golinks.json: ' + ', '.join(orphans))
 
