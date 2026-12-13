@@ -15,6 +15,8 @@
     {"code": "t1", "to": "/ru/#map-section", "source": "telegram", "medium": "post", "image": "/images/og/all-ru.jpg",
      "note": "Telegram channel post 2026-12-13: a yellow lot's owner paid the municipal tax, the lot turned green"},
     {"code": "t2", "to": "/ru/", "source": "telegram", "medium": "post", "image": "/images/og/burn-ru.jpg",
-     "note": "Telegram channel post: own short links with preview cards, A/B test in messengers (the card itself is the example)"}
+     "note": "Telegram channel post: own short links with preview cards, A/B test in messengers (the card itself is the example)"},
+    {"code": "m5", "to": "/", "source": "messenger", "medium": "message", "image": "/images/og/burn-en.jpg",
+     "note": "EN card 'with your eyes open': personal messages to English-speaking friends, from 2026-12-13 (the EN twin of m3)"}
   ]
 }
