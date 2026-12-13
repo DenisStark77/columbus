@@ -11,6 +11,8 @@
     {"code": "m3", "to": "/ru/", "source": "messenger", "medium": "message", "image": "/images/og/burn-ru.jpg",
      "note": "RU card 'Как не обжечься': personal messages to friends, sent from 2026-12-12"},
     {"code": "m4", "to": "/ru/", "source": "messenger", "medium": "message", "image": "/images/og/rumours-ru.jpg",
-     "note": "RU card test 2026-12: plate, 'Слухи ... документы'"}
+     "note": "RU card test 2026-12: plate, 'Слухи ... документы'"},
+    {"code": "t1", "to": "/ru/#map-section", "source": "telegram", "medium": "post", "image": "/images/og/all-ru.jpg",
+     "note": "Telegram channel post 2026-12-13: a yellow lot's owner paid the municipal tax, the lot turned green"}
   ]
 }
