@@ -3967,9 +3967,9 @@
   {
    "lot": 217,
    "area_m2": 5037.68,
-   "checked_on": "2026-11-24",
-   "status": "yellow",
-   "status_text": "Findings. Details in the lot report",
+   "checked_on": "2026-12-13",
+   "status": "green",
+   "status_text": "No findings in the sources checked",
    "owner_is_company": false,
    "owner_type": "extranjero",
    "relief": "slope",
