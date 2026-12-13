@@ -38,7 +38,7 @@ EYEBROW = {
 }
 
 # name -> layout, headline per language and, if not 62, the headline's size in px. "|" ends a line: every headline
-# is set by hand on four lines, the long lines first, because the plate's near corner comes closer to the text
+# is set by hand on four lines (burn-en on three: "with your eyes open" on one line, Denis 2026-12-13), the long lines first, because the plate's near corner comes closer to the text
 # towards the bottom (<em> = gold italic, as on the site)
 CARDS = {
     # Denis's headline (2026-12-12), the map on a clear plate lying on the fields: the working card
@@ -50,7 +50,7 @@ CARDS = {
     # the site's own first title (intro.title)
     'burn': {'layout': 'plate', 'title': {
         'ru': 'Как не обжечься|<em>при покупке|участка в|Columbus Heights</em>',
-        'en': 'Buying a lot at|Columbus Heights|<em>with your|eyes open</em>',
+        'en': 'Buying a lot at|Columbus Heights|<em>with your eyes open</em>',
         'es': 'Cómo comprar un lote|en Columbus Heights|<em>sin llevarse|sorpresas</em>',
     }},
     # the story of the home page (story.p2), shortened
