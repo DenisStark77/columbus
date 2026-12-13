@@ -13,6 +13,7 @@ RU headlines are Denis's or approved site texts; EN and ES are shown to him. Nee
 import html
 import json
 import math
+import re
 import subprocess
 import sys
 import tempfile
@@ -26,10 +27,16 @@ COLORS = {'green': '#4c8a5f', 'yellow': '#e8d44a', 'orange': '#dd7622', 'red': '
 NEUTRAL = '#d6d2c9'
 W, H = 1200, 630
 PLATE_FILL = .6   # the lots on the plate are see-through: the land shows through the map (Denis, 2026-12-12)
-PLATE_IN = (700 - 52, 540 - 44)   # the plate's inner rectangle before the perspective (see .plate in CSS)
-PLATE_PAD_BOX = (700 - 4, 540 - 4)                      # inside the 2 px border
-PLATE_BOX = (PLATE_PAD_BOX[0] - 52, PLATE_PAD_BOX[1] - 44)  # inside the padding: where the lots are drawn
+PLATE_W, PLATE_H = 700, 540   # the plate before the perspective (see .plate in CSS); a card in 'reach' is wider
+REACH_GAP = 20                # px between the headline's right edge and the near left corner of a widened plate
 M_PER_DEG = 110600                                       # metres in a degree of latitude at 9.6° N
+
+
+def plate_boxes(pw):
+    """For a plate pw px wide: its inner rectangle, its padding box (inside the 2 px border) and its content
+    box (inside the padding: where the lots are drawn)."""
+    pad = (pw - 4, PLATE_H - 4)
+    return (pw - 52, PLATE_H - 44), pad, (pad[0] - 52, pad[1] - 44)
 
 EYEBROW = {
     'en': 'Quebrada Amarilla · Jacó · Costa Rica',
@@ -37,7 +44,9 @@ EYEBROW = {
     'ru': 'Quebrada Amarilla · Jacó · Коста-Рика',
 }
 
-# name -> layout, headline per language and, if not 62, the headline's size in px. "|" ends a line: every headline
+# name -> layout, headline per language, if not 62 the headline's size in px, and in 'reach' the languages whose
+# plate is widened until its near left corner comes to the headline's right edge (a headline of three lines would
+# otherwise give a narrow plate, see plate_width). "|" ends a line: every headline
 # is set by hand on four lines (burn-en on three: "with your eyes open" on one line, Denis 2026-12-13), the long lines first, because the plate's near corner comes closer to the text
 # towards the bottom (<em> = gold italic, as on the site)
 CARDS = {
@@ -52,7 +61,7 @@ CARDS = {
         'ru': 'Как не обжечься|<em>при покупке|участка в|Columbus Heights</em>',
         'en': 'Buying a lot at|Columbus Heights|<em>with your eyes open</em>',
         'es': 'Cómo comprar un lote|en Columbus Heights|<em>sin llevarse|sorpresas</em>',
-    }},
+    }, 'reach': ['en']},
     # the story of the home page (story.p2), shortened
     'rumours': {'layout': 'plate', 'size': 56, 'title': {
         'ru': 'Слухи говорят про|весь посёлок, а|документы — <em>про|конкретные участки</em>',
@@ -92,7 +101,8 @@ h1 em{font-style:italic;color:#e5c896}
 
 
 # The plate's far edge level with the top of the capitals of the headline's first line, its near edge on the
-# baseline of the last line, its near right corner 40 px from the right edge (Denis, 2026-12-12).
+# baseline of the last line, its near right corner 40 px from the right edge (Denis, 2026-12-12). The scale the
+# headline gives the plate and the headline's right edge are left in body[data-measure] for plate_width.
 ALIGN = """<script>
 document.fonts.ready.then(function () {
   var h = document.querySelector('h1'), mk = h.querySelectorAll('.mk'), cs = getComputedStyle(h);
@@ -106,11 +116,16 @@ document.fonts.ready.then(function () {
   var dy = top - (p.top + (r.top - p.top) * s), dx = (%(w)d - 40) - (p.left + (r.right - p.left) * s);
   plate.style.transformOrigin = '0 0';
   plate.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+  var rg = document.createRange(), right = 0;
+  rg.selectNodeContents(h);
+  [].forEach.call(rg.getClientRects(), function (q) { right = Math.max(right, q.right); });
+  document.body.setAttribute('data-measure', JSON.stringify({s: s, right: right}));
 });
 </script>""" % {'w': W}
 
 
-def map_svg(layout):
+def map_svg(layout, pw=PLATE_W):
+    plate_in, _, plate_box = plate_boxes(pw)
     geo = json.loads((ROOT / 'data/lots_geometry_public.geojson').read_text())
     lots = json.loads((ROOT / 'data/map_public.json').read_text())['lots']
     status = {str(l['lot']): l.get('status') for l in lots}
@@ -136,7 +151,7 @@ def map_svg(layout):
             rx = [x * c - y * sn for x, y in pts]
             ry = [x * sn + y * c for x, y in pts]
             bw, bh = max(rx) - min(rx), max(ry) - min(ry)
-            fit = min(PLATE_IN[0] / bw, PLATE_IN[1] / bh)
+            fit = min(plate_in[0] / bw, plate_in[1] / bh)
             if best is None or fit > best[0]:
                 best = (fit, deg)
         turn = math.radians(best[1])
@@ -158,22 +173,25 @@ def map_svg(layout):
     svg = ''.join(out)
     if layout != 'plate':
         return svg
-    under, over = furniture(turn, min(PLATE_BOX[0] / vw, PLATE_BOX[1] / vh) * s / M_PER_DEG)
+    under, over = furniture(turn, min(plate_box[0] / vw, plate_box[1] / vh) * s / M_PER_DEG, pw)
     return under + svg + over
 
 
-def furniture(turn, px_per_m):
+def furniture(turn, px_per_m, pw=PLATE_W):
     """What makes the clear plate read as a map (Denis, 2026-12-12): a double frame, a dashed grid with
     letters and numbers of the squares, a north arrow pointing where north is on the turned map, a scale bar
     in metres at the map's true scale. Drawn in the slab's padding box, under the lots."""
-    W0, H0 = PLATE_PAD_BOX
+    W0, H0 = plate_boxes(pw)[1]
     ink, faint = 'rgba(250,246,238,.85)', 'rgba(250,246,238,.62)'
     f = 'font-family="Inter,sans-serif" font-weight="500"'
     m = 16                                   # the inner frame
     x0, y0, x1, y1 = m, m, W0 - m, H0 - m
     out = [f'<svg class="furniture" viewBox="0 0 {W0} {H0}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">',
            f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="none" stroke="{ink}" stroke-width="1"/>']
-    cols, rows = 9, 6               # cells two thirds of the first grid (Denis, 2026-12-12)
+    # cells two thirds of the first grid (Denis, 2026-12-12): 9 x 6 on the usual plate, a wider plate gets more
+    # columns of the same cells
+    rows = 6
+    cols = max(9, round(9 * (W0 - 2 * m) / (plate_boxes(PLATE_W)[1][0] - 2 * m)))
     grid = [f'<svg class="grid" viewBox="0 0 {W0} {H0}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">']
     for i in range(1, cols):
         x = x0 + (x1 - x0) * i / cols
@@ -184,7 +202,7 @@ def furniture(turn, px_per_m):
     grid.append('</svg>')
     for i in range(cols):                    # letters along the near (bottom) edge, numbers along the left
         x = x0 + (x1 - x0) * (i + .5) / cols
-        out.append(f'<text x="{x:.1f}" y="{H0 - 3}" text-anchor="middle" font-size="11" {f} fill="{ink}">{"ABCDEFGHI"[i]}</text>')
+        out.append(f'<text x="{x:.1f}" y="{H0 - 3}" text-anchor="middle" font-size="11" {f} fill="{ink}">{"ABCDEFGHIJKLMNOP"[i]}</text>')
     for j in range(rows):
         y = y0 + (y1 - y0) * (j + .5) / rows
         out.append(f'<text x="8" y="{y + 4:.1f}" text-anchor="middle" font-size="11" {f} fill="{ink}">{j + 1}</text>')
@@ -215,7 +233,7 @@ def furniture(turn, px_per_m):
     return ''.join(out), ''.join(grid)
 
 
-def page(card, lang):
+def page(card, lang, pw=PLATE_W):
     c = CARDS[card]
     photo = (ROOT / 'images/hero.jpg').as_uri()
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
@@ -223,8 +241,26 @@ def page(card, lang):
 <div class="card"><div class="shade"></div>
 <div class="text"><div class="eyebrow">{html.escape(EYEBROW[lang])}</div><h1 style="font-size:{c.get('size', 62)}px"><span class="mk"></span>{c['title'][lang].replace('|', '<br>')}<span class="mk"></span></h1></div>
 <div class="url">columbusheights.estate</div>
-<div class="map {c['layout']}"><div class="slab">{map_svg(c['layout'])}</div></div>
+<div class="map {c['layout']}"{f' style="width:{pw}px"' if pw != PLATE_W else ''}><div class="slab">{map_svg(c['layout'], pw)}</div></div>
 </div>{ALIGN if c['layout'] == 'plate' else ''}</body></html>"""
+
+
+def plate_width(card, lang):
+    """The plate's height is fixed by the headline (the cap line of its first line to the baseline of its last), so
+    a headline of three lines gives a narrower plate than one of four. For the languages in a card's 'reach' the
+    plate is widened, at the same height, until its near left corner comes REACH_GAP px short of the headline's
+    right edge (Denis, 2026-12-13). The near edge lies in the picture plane, so its width is the plate's CSS width
+    times the scale: both the scale and the right edge are measured in the page."""
+    if lang not in CARDS[card].get('reach', ()):
+        return PLATE_W
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / 'card.html'
+        f.write_text(page(card, lang), encoding='utf-8')
+        dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files',
+                              f'--window-size={W},{H}', '--virtual-time-budget=8000', '--dump-dom', f.as_uri()],
+                             check=True, capture_output=True, text=True).stdout
+    m = json.loads(html.unescape(re.search(r'data-measure="([^"]*)"', dom).group(1)))
+    return max(PLATE_W, round((W - 40 - m['right'] - REACH_GAP) / m['s']))
 
 
 def shoot(src_html, out):
@@ -250,8 +286,9 @@ def main(argv):
     for name in names:
         for lang in CARDS[name]['title']:
             out = out_dir / f'{name}-{lang}.jpg'
-            shoot(page(name, lang), out)
-            print(f'og_cards: {out} ({out.stat().st_size // 1024} KB)')
+            pw = plate_width(name, lang)
+            shoot(page(name, lang, pw), out)
+            print(f'og_cards: {out} ({out.stat().st_size // 1024} KB' + (f', plate {pw} px)' if pw != PLATE_W else ')'))
 
 
 if __name__ == '__main__':
