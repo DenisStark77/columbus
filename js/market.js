@@ -88,7 +88,7 @@
 
   var stats = null, pub = null, market = null;
 
-  /* 3. purchases per year; the period without grid electricity comes from context_events (from "YYYY-MM" to the end) */
+  /* 3. purchases per year; the period without grid electricity comes from context_events (from "YYYY-MM" to "YYYY-MM") */
   function salesChart() {
     var el = document.getElementById('chart-sales');
     if (!el || !stats) return;
@@ -110,6 +110,10 @@
       var i0 = years.indexOf(fy);
       if (i0 >= 0) {
         var x0 = mL + i0 * slot + ((fm - 1) / 12) * slot, x1 = W - mR;
+        if (/^\d{4}-\d{2}/.test(ev.to || '')) {   /* the period ended (December 2026): the band stops at its last month */
+          var ty = +ev.to.slice(0, 4), tm = +ev.to.slice(5, 7), i1 = years.indexOf(ty);
+          if (i1 >= 0) x1 = mL + i1 * slot + (tm / 12) * slot;
+        }
         s += '<rect class="band" x="' + x0 + '" y="' + (mT - 18) + '" width="' + (x1 - x0) + '" height="' + (ph + 18) + '"/>';
         s += '<text x="' + ((x0 + x1) / 2) + '" y="' + (mT - 6) + '" text-anchor="middle" font-size="10">' + esc(t('mk.band.nogrid')) + '</text>';
       }

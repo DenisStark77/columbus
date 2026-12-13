@@ -111,8 +111,8 @@
   "context_events": [
     {
       "from": "2024-11",
-      "to": "ongoing as of 2026-11",
-      "event": "Grid electricity to the community disconnected. As of Nov 2026 an agreement with ICE is paid and works are under way (transformers, street lights); reconnection not yet done.",
+      "to": "2026-12",
+      "event": "Grid electricity to the community disconnected. Reconnected in December 2026: the residents signed their contracts with ICE and meters are being installed.",
       "effect_on_data": "Registry shows 25 sales in 2024, 10 in 2025, 4 in 2026 (to 24 Nov). Annotate charts for 2025-2026 with this period."
     }
   ],
